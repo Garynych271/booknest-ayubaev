@@ -1,0 +1,73 @@
+{
+  "measuredAt": "2026-12-15T22:11:48.848Z",
+  "browser": "159.0.4402.55",
+  "scenarios": [
+    {
+      "name": "loan client validation and cross-field rule",
+      "passed": true,
+      "evidence": {
+        "invalidBlocked": true,
+        "alertsLinked": true,
+        "crossField": true
+      }
+    },
+    {
+      "name": "mock 422, 409 and disabled submit",
+      "passed": true,
+      "evidence": [
+        {
+          "status": 422,
+          "field": "#loan-email",
+          "submitDisabledDuringRequest": true
+        },
+        {
+          "status": 409,
+          "field": "#loan-book",
+          "submitDisabledDuringRequest": true
+        }
+      ]
+    },
+    {
+      "name": "loan create, redirect, reload and 404",
+      "passed": true,
+      "evidence": {
+        "path": "/loans/LN-9F67D3E0-0C0D-4F48-9217-146E82020C90",
+        "persistedOnReload": true,
+        "unknownLoan": 404
+      }
+    },
+    {
+      "name": "unsaved changes dialog stays or leaves",
+      "passed": true,
+      "evidence": {
+        "stayPreservedInput": true,
+        "leaveNavigated": true
+      }
+    },
+    {
+      "name": "URL filters and 404",
+      "passed": true,
+      "evidence": {
+        "query": "Solaris",
+        "genre": "science-fiction",
+        "unknownRoute": 404
+      }
+    },
+    {
+      "name": "direct Open Library detail URL",
+      "passed": true,
+      "evidence": {
+        "id": "OL109524W",
+        "title": "Solaris",
+        "responses": [
+          {
+            "url": "https://openlibrary.org/works/OL109524W.json",
+            "status": 200
+          }
+        ]
+      }
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": []
+}

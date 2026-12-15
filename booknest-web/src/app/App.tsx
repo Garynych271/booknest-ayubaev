@@ -11,6 +11,7 @@ import { WishlistPage } from '../pages/WishlistPage';
 import { LoginPage } from '../pages/LoginPage';
 import { LoanPage } from '../pages/LoanPage';
 import { NotFoundPage } from '../pages/NotFoundPage';
+import { LoanDetailsPage } from '../pages/LoanDetailsPage';
 
 export default function App() {
   const [loaded] = useState(loadPreferences);
@@ -34,6 +35,7 @@ export default function App() {
       <Route path="wishlist" element={<RequireAuth><WishlistPage books={wishlist} onRemove={remove} storageAvailable={storageAvailable} /></RequireAuth>} />
       <Route path="login" element={<LoginPage />} />
       <Route path="loan" element={<LoanPage />} />
+      <Route path="loans/:loanId" element={<LoanDetailsPage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Route>
   </Routes>;
