@@ -12,6 +12,7 @@ import type { BookFormValues } from '../../shared/validation/bookFormSchema';
 import { Button } from '../../shared/components/Button';
 import { ErrorBox } from '../../shared/components/ErrorBox';
 import { Spinner } from '../../shared/components/Spinner';
+import { useUnsavedChangesGuard } from '../../shared/hooks/useUnsavedChangesGuard';
 import { BookFormFields } from './BookFormFields';
 
 export interface BookFormProps { mode: 'create' | 'edit'; id: string | null }
@@ -21,9 +22,10 @@ export function BookForm({ mode, id }: BookFormProps) {
   const editId = mode === 'edit' ? id : null;
   const source = useEditableBook(editId);
   const submitting = useRef<AbortController | null>(null);
-  const { register, handleSubmit, reset, setError, clearErrors, formState: { errors, isSubmitting } } = useForm<BookFormValues>({
-    resolver: zodResolver(bookFormSchema), defaultValues: newBookDefaults(),
+  const { register, handleSubmit, reset, setError, clearErrors, formState: { errors, isSubmitting, isDirty } } = useForm<BookFormValues>({
+    resolver: zodResolver(bookFormSchema), mode: 'onBlur', defaultValues: newBookDefaults(),
   });
+  const guard = useUnsavedChangesGuard(isDirty);
 
   useEffect(() => { if (source.data) reset(source.data); }, [reset, source.data]);
   useEffect(() => () => submitting.current?.abort(), []);
@@ -35,6 +37,7 @@ export function BookForm({ mode, id }: BookFormProps) {
     submitting.current = controller;
     try {
       const saved = await saveBookRecord(mode, id, values, { signal: controller.signal });
+      guard.allowNavigation();
       navigate(bookPath(saved.id), { replace: true });
     } catch (error) {
       if (isAbort(error)) return;
@@ -62,5 +65,6 @@ export function BookForm({ mode, id }: BookFormProps) {
         <Link className="book-card__button form-cancel" to={id ? bookPath(id) : '/books'}>Отмена</Link>
       </div>
     </form>
+    {guard.prompt}
   </main>;
 }

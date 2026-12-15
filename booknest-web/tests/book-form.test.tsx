@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   BOOK_RECORDS_KEY,
@@ -28,7 +28,7 @@ const validValues: BookFormValues = {
 };
 
 beforeEach(() => localStorage.clear());
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
 describe('book form schema and UI', () => {
   it('accepts all eight fields and rejects an invalid date interval', () => {
@@ -39,12 +39,29 @@ describe('book form schema and UI', () => {
   });
 
   it('connects client errors to invalid fields', async () => {
-    const { container } = render(<MemoryRouter><BookForm mode="create" id={null} /></MemoryRouter>);
+    const router = createMemoryRouter([{ path: '/books/new', element: <BookForm mode="create" id={null} /> }], { initialEntries: ['/books/new'] });
+    const { container } = render(<RouterProvider router={router} />);
     const form = container.querySelector('form');
     expect(form).not.toBeNull();
     fireEvent.submit(form as HTMLFormElement);
     await waitFor(() => expect(container.querySelector('#record-title')?.getAttribute('aria-invalid')).toBe('true'));
     expect(screen.getAllByRole('alert').length).toBeGreaterThanOrEqual(4);
+  });
+
+  it('blocks navigation away from a dirty book form until confirmed', async () => {
+    const router = createMemoryRouter([
+      { path: '/books/new', element: <BookForm mode="create" id={null} /> },
+      { path: '/books', element: <p>Каталог открыт</p> },
+    ], { initialEntries: ['/books/new'] });
+    render(<RouterProvider router={router} />);
+    fireEvent.change(await screen.findByLabelText('Название'), { target: { value: 'Новая книга' } });
+    fireEvent.click(screen.getByRole('link', { name: 'Отмена' }));
+    await screen.findByText('Несохранённые изменения');
+    fireEvent.click(screen.getByRole('button', { name: 'Продолжить редактирование', hidden: true }));
+    expect(router.state.location.pathname).toBe('/books/new');
+    fireEvent.click(screen.getByRole('link', { name: 'Отмена' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Уйти без сохранения', hidden: true }));
+    await waitFor(() => expect(router.state.location.pathname).toBe('/books'));
   });
 });
 
