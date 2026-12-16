@@ -1,45 +1,15 @@
 import json
 import logging
-import os
 from base64 import urlsafe_b64encode
 from datetime import UTC, datetime, timedelta
 
 import pytest
 from fastapi.testclient import TestClient
 from jose import jwt
-from sqlalchemy import create_engine, text
-from sqlalchemy.orm import Session
 
 from app.core.security import create_token, settings
-from app.db.session import get_db
-from app.main import app
 
 BASE = "/api/v1"
-
-
-@pytest.fixture
-def client() -> TestClient:
-    engine = create_engine(os.environ["TEST_DATABASE_URL"])
-    with engine.connect() as connection:
-        transaction = connection.begin()
-        librarian_id = connection.scalar(text("INSERT INTO users (email, role) "
-            "VALUES ('librarian-fixture@example.test', 'librarian') RETURNING id"))
-
-        def override_db():
-            with Session(bind=connection, join_transaction_mode="create_savepoint",
-                         expire_on_commit=False) as session:
-                yield session
-
-        app.dependency_overrides[get_db] = override_db
-        try:
-            with TestClient(app) as test_client:
-                librarian_token = create_token(librarian_id, "librarian", "access")
-                test_client.headers.update({"Authorization": f"Bearer {librarian_token}"})
-                yield test_client
-        finally:
-            app.dependency_overrides.clear()
-            transaction.rollback()
-    engine.dispose()
 
 
 def author(client: TestClient, name: str = "Ada Lovelace") -> dict:
@@ -146,12 +116,12 @@ def test_duplicate_isbn_and_missing_author(client: TestClient) -> None:
     payload = {"title": "Other", "author_id": created_author["id"], "genre": "scifi",
                "year": 2000, "isbn": "9780571311571"}
     duplicate = client.post(f"{BASE}/books", json=payload)
-    assert duplicate.status_code == 409 and isinstance(duplicate.json()["detail"], list)
-    assert duplicate.json()["detail"][0]["loc"] == ["body", "isbn"]
+    assert duplicate.status_code == 409 and duplicate.json()["code"] == "conflict"
+    assert duplicate.json()["details"][0]["loc"] == ["body", "isbn"]
     missing = client.post(f"{BASE}/books", json={**payload, "author_id": 999,
                                                 "isbn": "9780571311572"})
     assert missing.status_code == 404
-    assert missing.json()["detail"][0]["loc"] == ["body", "author_id"]
+    assert missing.json()["details"][0]["loc"] == ["body", "author_id"]
     other = book(client, created_author["id"], "9780571311572")
     assert client.patch(f"{BASE}/books/{other['id']}",
                         json={"isbn": first["isbn"]}).status_code == 409
@@ -163,7 +133,7 @@ def test_validation_and_patch_invariants(client: TestClient) -> None:
                "year": 2000, "isbn": "bad"}
     invalid = client.post(f"{BASE}/books", json=payload)
     assert invalid.status_code == 422
-    assert isinstance(invalid.json()["detail"], list)
+    assert isinstance(invalid.json()["details"], list)
     created = book(client, created_author["id"])
     assert client.patch(f"{BASE}/books/{created['id']}",
                         json={"available_copies": 3}).status_code == 422
@@ -206,7 +176,8 @@ def test_registration_login_refresh_and_me(client: TestClient) -> None:
     bad_pass = client.post(f"{BASE}/auth/token", data={"username": "new@booknest.dev",
                                                       "password": "WrongPass123"})
     assert bad_user.status_code == bad_pass.status_code == 401
-    assert bad_user.json() == bad_pass.json()
+    assert bad_user.json()["code"] == bad_pass.json()["code"]
+    assert bad_user.json()["message"] == bad_pass.json()["message"]
     assert bad_user.headers["www-authenticate"] == "Bearer"
     signed = client.post(f"{BASE}/auth/token", data={"username": "new@booknest.dev",
                                                     "password": "SafePass123"})

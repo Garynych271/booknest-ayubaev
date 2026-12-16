@@ -26,7 +26,9 @@ def install_error_handlers(app: FastAPI) -> None:
         details = detail if isinstance(detail, list) else []
         code = {401: "unauthorized", 403: "forbidden", 404: "not_found",
                 409: "conflict", 422: "validation_error"}.get(exc.status_code, "http_error")
-        message = str(detail) if isinstance(detail, str) else (details[0]["msg"] if details else "Request failed")
+        message = str(detail) if isinstance(detail, str) else (
+            details[0]["msg"] if details else "Request failed"
+        )
         return JSONResponse(status_code=exc.status_code,
                             content=error_body(request, code, message, details),
                             headers=exc.headers)

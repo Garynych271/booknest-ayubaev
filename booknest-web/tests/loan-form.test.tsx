@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { createLoan, getLoan, LOANS_KEY, MOCK_409_BOOK_ID, MOCK_422_EMAIL } from '../src/api/loans';
 import type { LoanFormValues } from '../src/shared/validation/loanSchema';
 import { loanSchema } from '../src/shared/validation/loanSchema';
-import { LoanPage } from '../src/pages/LoanPage';
+import { LoanForm } from '../src/features/loans/LoanForm';
 
 const valid: LoanFormValues = {
   readerName: 'Алия Нурланова', email: 'aliya@example.test', bookId: 42,
@@ -28,7 +28,7 @@ describe('loan schema', () => {
   });
 
   it('shows linked accessible errors on empty submit', async () => {
-    const router = createMemoryRouter([{ path: '/loan', element: <LoanPage /> }], { initialEntries: ['/loan'] });
+    const router = createMemoryRouter([{ path: '/loan', element: <LoanForm /> }], { initialEntries: ['/loan'] });
     const { container } = render(<RouterProvider router={router} />);
     fireEvent.submit(container.querySelector('form') as HTMLFormElement);
     await waitFor(() => expect(screen.getAllByRole('alert').length).toBeGreaterThanOrEqual(3));

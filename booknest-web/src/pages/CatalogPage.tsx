@@ -9,7 +9,13 @@ export interface CatalogPageProps { wishlist: SavedBook[]; onToggle: (book: Book
 
 export function CatalogPage({ wishlist, onToggle }: CatalogPageProps) {
   const [params, setParams] = useSearchParams();
-  const { filters, page } = useMemo(() => readCatalogParams(params), [params]);
+  const { filters, page } = useMemo(() => {
+    const state = readCatalogParams(params);
+    const genre = state.filters.genre;
+    return { page: state.page, filters: { ...state.filters,
+      genre: genre === 'novel' || genre === 'non-fiction' ? '' as const : genre,
+      sort: state.filters.sort === 'rating-desc' ? 'title' as const : state.filters.sort } };
+  }, [params]);
   const updateFilters = useCallback((next: Filters) => setParams(writeCatalogParams(next, 1)), [setParams]);
   const updatePage = useCallback((next: number) => setParams(writeCatalogParams(filters, next)), [filters, setParams]);
   const reset = useCallback(() => setParams(writeCatalogParams(defaultFilters(), 1)), [setParams]);

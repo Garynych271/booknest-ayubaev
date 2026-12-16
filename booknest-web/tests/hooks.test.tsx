@@ -5,10 +5,10 @@ import type { Filters } from '../src/types';
 import { useDebounce } from '../src/shared/hooks/useDebounce';
 import { useFetch } from '../src/shared/hooks/useFetch';
 
-const api = vi.hoisted(() => ({ searchBooks: vi.fn(), getBook: vi.fn() }));
-vi.mock('../src/api/books', async importOriginal => {
-  const actual = await importOriginal<typeof import('../src/api/books')>();
-  return { ...actual, searchBooks: api.searchBooks, getBook: api.getBook };
+const api = vi.hoisted(() => ({ searchCatalog: vi.fn() }));
+vi.mock('../src/api/catalog', async importOriginal => {
+  const actual = await importOriginal<typeof import('../src/api/catalog')>();
+  return { ...actual, searchCatalog: api.searchCatalog };
 });
 
 import { useBooks } from '../src/features/books/useBooks';
@@ -57,16 +57,16 @@ describe('custom data hooks', () => {
 
   it('avoids short searches and cancels an active search while debouncing', async () => {
     const signals: AbortSignal[] = [];
-    api.searchBooks.mockImplementation((_filters: Filters, _page: number, options: { signal: AbortSignal }) => {
-      signals.push(options.signal);
+    api.searchCatalog.mockImplementation((_filters: Filters, _page: number, signal: AbortSignal) => {
+      signals.push(signal);
       return new Promise(() => undefined);
     });
     const { result, rerender, unmount } = renderHook(({ query }) => useBooks(filters(query), 1), { initialProps: { query: 'a' } });
     expect(result.current.isTooShort).toBe(true);
-    expect(api.searchBooks).not.toHaveBeenCalled();
+    expect(api.searchCatalog).not.toHaveBeenCalled();
     rerender({ query: 'Solaris' });
     await act(async () => { await new Promise(resolve => setTimeout(resolve, 360)); });
-    expect(api.searchBooks).toHaveBeenCalledTimes(1);
+    expect(api.searchCatalog).toHaveBeenCalledTimes(1);
     rerender({ query: 'Lem' });
     expect(signals[0]?.aborted).toBe(true);
     expect(result.current.isLoading).toBe(true);
