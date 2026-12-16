@@ -1,18 +1,35 @@
 import logging
+import os
 
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy import create_engine
+from sqlalchemy.orm import Session
 
+from app.db.session import get_db
 from app.main import app
-from app.repositories.memory import MemoryStore
 
 BASE = "/api/v1"
 
 
 @pytest.fixture
 def client() -> TestClient:
-    app.state.store = MemoryStore()
-    return TestClient(app)
+    engine = create_engine(os.environ["TEST_DATABASE_URL"])
+    with engine.connect() as connection:
+        transaction = connection.begin()
+
+        def override_db():
+            with Session(bind=connection, join_transaction_mode="create_savepoint",
+                         expire_on_commit=False) as session:
+                yield session
+
+        app.dependency_overrides[get_db] = override_db
+        try:
+            yield TestClient(app)
+        finally:
+            app.dependency_overrides.clear()
+            transaction.rollback()
+    engine.dispose()
 
 
 def author(client: TestClient, name: str = "Ada Lovelace") -> dict:

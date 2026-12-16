@@ -1,18 +1,17 @@
 from typing import Annotated
 
-from fastapi import Depends, Query, Request
+from fastapi import Depends, Query
 from pydantic import BaseModel, Field
+from sqlalchemy.orm import Session
 
-from app.repositories.memory import MemoryStore
+from app.db.session import get_db
+from app.services.catalog import AuthorService, BookService
+from app.services.loans import LoanService
 
 
 class Pagination(BaseModel):
     page: int = Field(ge=1)
     size: int = Field(ge=1, le=100)
-
-
-def get_store(request: Request) -> MemoryStore:
-    return request.app.state.store
 
 
 def get_pagination(
@@ -22,5 +21,22 @@ def get_pagination(
     return Pagination(page=page, size=size)
 
 
-StoreDep = Annotated[MemoryStore, Depends(get_store)]
+DbDep = Annotated[Session, Depends(get_db)]
 PaginationDep = Annotated[Pagination, Depends(get_pagination)]
+
+
+def get_author_service(db: DbDep) -> AuthorService:
+    return AuthorService(db)
+
+
+def get_book_service(db: DbDep) -> BookService:
+    return BookService(db)
+
+
+def get_loan_service(db: DbDep) -> LoanService:
+    return LoanService(db)
+
+
+AuthorServiceDep = Annotated[AuthorService, Depends(get_author_service)]
+BookServiceDep = Annotated[BookService, Depends(get_book_service)]
+LoanServiceDep = Annotated[LoanService, Depends(get_loan_service)]
