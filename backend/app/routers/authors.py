@@ -1,7 +1,8 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Query, status
+from fastapi import APIRouter, Depends, Query, status
 
+from app.core.auth import require_role
 from app.core.dependencies import AuthorServiceDep, PaginationDep
 from app.schemas.author import AuthorCreate, AuthorRead, AuthorUpdate
 from app.schemas.book import BookRead
@@ -23,7 +24,8 @@ def list_authors(
 
 @router.post("", response_model=AuthorRead, status_code=status.HTTP_201_CREATED,
              summary="Create author")
-def create_author(data: AuthorCreate, service: AuthorServiceDep) -> AuthorRead:
+def create_author(data: AuthorCreate, service: AuthorServiceDep,
+                  _user: Annotated[object, Depends(require_role("librarian"))]) -> AuthorRead:
     return service.create(data)
 
 
@@ -35,14 +37,16 @@ def get_author(author_id: int, service: AuthorServiceDep) -> AuthorRead:
 
 @router.patch("/{author_id}", response_model=AuthorRead, status_code=200,
               summary="Update author", responses={404: {"description": "Author not found"}})
-def update_author(author_id: int, data: AuthorUpdate, service: AuthorServiceDep) -> AuthorRead:
+def update_author(author_id: int, data: AuthorUpdate, service: AuthorServiceDep,
+                  _user: Annotated[object, Depends(require_role("librarian"))]) -> AuthorRead:
     return service.update(author_id, data)
 
 
 @router.delete("/{author_id}", response_model=None, status_code=status.HTTP_204_NO_CONTENT,
                summary="Delete author", responses={404: {"description": "Author not found"},
                                                    409: {"description": "Author has books"}})
-def delete_author(author_id: int, service: AuthorServiceDep) -> None:
+def delete_author(author_id: int, service: AuthorServiceDep,
+                  _user: Annotated[object, Depends(require_role("librarian"))]) -> None:
     service.delete(author_id)
 
 

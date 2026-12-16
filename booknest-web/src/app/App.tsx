@@ -9,6 +9,7 @@ import { BookDetailsPage } from '../pages/BookDetailsPage';
 import { BookFormPage } from '../pages/BookFormPage';
 import { WishlistPage } from '../pages/WishlistPage';
 import { LoginPage } from '../pages/LoginPage';
+import { RegisterPage } from '../pages/RegisterPage';
 import { LoanPage } from '../pages/LoanPage';
 import { NotFoundPage } from '../pages/NotFoundPage';
 import { LoanDetailsPage } from '../pages/LoanDetailsPage';
@@ -29,13 +30,14 @@ export default function App() {
     <Route element={<AppLayout wishlistCount={wishlist.length} />}>
       <Route index element={<Navigate to="/books" replace />} />
       <Route path="books" element={<CatalogPage wishlist={wishlist} onToggle={toggle} />} />
-      <Route path="books/new" element={<BookFormPage mode="create" />} />
+      <Route path="books/new" element={<RequireAuth role="librarian"><BookFormPage mode="create" /></RequireAuth>} />
       <Route path="books/:bookId" element={<BookDetailsPage wishlist={wishlist} storageAvailable={storageAvailable} onToggle={toggle} />} />
-      <Route path="books/:bookId/edit" element={<BookFormPage mode="edit" />} />
+      <Route path="books/:bookId/edit" element={<RequireAuth role="librarian"><BookFormPage mode="edit" /></RequireAuth>} />
       <Route path="wishlist" element={<RequireAuth><WishlistPage books={wishlist} onRemove={remove} storageAvailable={storageAvailable} /></RequireAuth>} />
       <Route path="login" element={<LoginPage />} />
-      <Route path="loan" element={<LoanPage />} />
-      <Route path="loans/:loanId" element={<LoanDetailsPage />} />
+      <Route path="register" element={<RegisterPage />} />
+      <Route path="loan" element={<RequireAuth><LoanPage /></RequireAuth>} />
+      <Route path="loans/:loanId" element={<RequireAuth><LoanDetailsPage /></RequireAuth>} />
       <Route path="*" element={<NotFoundPage />} />
     </Route>
   </Routes>;

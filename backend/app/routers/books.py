@@ -1,7 +1,8 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Query, status
+from fastapi import APIRouter, Depends, Query, status
 
+from app.core.auth import require_role
 from app.core.dependencies import BookServiceDep, PaginationDep
 from app.schemas.book import BookCreate, BookRead, BookUpdate, Genre
 from app.schemas.common import Page
@@ -31,7 +32,8 @@ def get_book(book_id: int, service: BookServiceDep) -> BookRead:
 @router.post("", response_model=BookRead, status_code=status.HTTP_201_CREATED,
              summary="Создать книгу", responses={404: {"description": "Автор не найден"},
                                                     409: {"description": "ISBN уже существует"}})
-def create_book(data: BookCreate, service: BookServiceDep) -> BookRead:
+def create_book(data: BookCreate, service: BookServiceDep,
+                _user: Annotated[object, Depends(require_role("librarian"))]) -> BookRead:
     return service.create(data)
 
 
@@ -39,11 +41,13 @@ def create_book(data: BookCreate, service: BookServiceDep) -> BookRead:
               summary="Изменить книгу",
               responses={404: {"description": "Книга или автор не найдены"},
                          409: {"description": "ISBN уже существует"}})
-def update_book(book_id: int, data: BookUpdate, service: BookServiceDep) -> BookRead:
+def update_book(book_id: int, data: BookUpdate, service: BookServiceDep,
+                _user: Annotated[object, Depends(require_role("librarian"))]) -> BookRead:
     return service.update(book_id, data)
 
 
 @router.delete("/{book_id}", response_model=None, status_code=status.HTTP_204_NO_CONTENT,
                summary="Удалить книгу", responses={404: {"description": "Книга не найдена"}})
-def delete_book(book_id: int, service: BookServiceDep) -> None:
+def delete_book(book_id: int, service: BookServiceDep,
+                _user: Annotated[object, Depends(require_role("librarian"))]) -> None:
     service.delete(book_id)

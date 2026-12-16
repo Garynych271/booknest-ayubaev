@@ -1,19 +1,14 @@
-import { useLocation, useNavigate } from 'react-router-dom';
-import { useAuth } from '../shared/contexts/auth';
+import { Link } from 'react-router-dom';
 import { Button } from '../shared/components/Button';
-
-interface LoginLocationState { from?: string }
+import { useAuth } from '../shared/contexts/auth';
+import { AuthForm } from '../features/auth/AuthForm';
 
 export function LoginPage() {
-  const { user, signIn, signOut } = useAuth();
-  const location = useLocation();
-  const navigate = useNavigate();
-  const from = (location.state as LoginLocationState | null)?.from ?? '/books';
+  const { user, signOut } = useAuth();
   return <main className="main auth-page">
-    <h1>{user ? 'Локальный профиль' : 'Вход в BookNest'}</h1>
-    <p>{user ? `Вы вошли как ${user.displayName}.` : 'Это учебная локальная заглушка без пароля, JWT и обращения к серверу.'}</p>
-    {user
-      ? <Button onClick={signOut}>Выйти из локального профиля</Button>
-      : <Button onClick={() => { signIn(); navigate(from, { replace: true }); }}>Войти как учебный читатель</Button>}
+    <h1>{user ? 'Профиль' : 'Вход в BookNest'}</h1>
+    {user ? <><p>{user.email} · {user.role === 'librarian' ? 'Библиотекарь' : 'Читатель'}</p>
+      <Button onClick={signOut}>Выйти</Button></>
+      : <><AuthForm mode="login" /><p><Link to="/register">Создать аккаунт</Link></p></>}
   </main>;
 }

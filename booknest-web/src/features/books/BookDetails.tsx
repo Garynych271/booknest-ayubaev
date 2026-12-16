@@ -10,8 +10,10 @@ import { ErrorBox } from '../../shared/components/ErrorBox';
 import { Spinner } from '../../shared/components/Spinner';
 import { isWorkId } from '../../shared/lib/preferences';
 import { editBookPath } from '../../shared/lib/navigation';
+import { useAuth } from '../../shared/contexts/auth';
 export interface BookDetailsProps { id: string | null; wishlist: SavedBook[]; storageAvailable: boolean; onToggle: (book: BookDetail) => void }
 export function BookDetails({ id, wishlist, storageAvailable, onToggle }: BookDetailsProps) {
+  const { user } = useAuth();
   const request = useBook(id);
   const result: RequestState<BookDetail> = id === null ? { status: 'empty', message: 'Выберите книгу в каталоге.' }
     : request.isLoading ? { status: 'loading' }
@@ -34,7 +36,7 @@ export function BookDetails({ id, wishlist, storageAvailable, onToggle }: BookDe
         <dt>Электронный доступ</dt><dd><Badge variant={book.available ? 'ok' : 'warn'}>{book.available ? 'Открытый доступ' : 'Открытый доступ не подтверждён'}</Badge></dd>
       </dl>{isWorkId(book.id) && <p><a href={`${BASE_URL}/works/${book.id}`}>Запись в Open Library</a></p>}
       <Button aria-pressed={saved} onClick={() => onToggle(book)}>{saved ? 'В моём списке' : 'Хочу прочитать'}</Button>
-      <p><Link to={editBookPath(book.id)}>Редактировать запись</Link></p>
+      {user?.role === 'librarian' && <p><Link to={editBookPath(book.id)}>Редактировать запись</Link></p>}
       {!storageAvailable && <p className="storage-notice" role="status">Сохранение недоступно. Изменения действуют до закрытия страницы.</p>}</section>
       <section className="book-detail__description"><h2>Описание</h2><p>{book.description}</p></section>
     </article>}
