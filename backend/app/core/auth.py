@@ -1,0 +1,37 @@
+from typing import Annotated, Callable
+
+from fastapi import Depends, HTTPException
+from fastapi.security import OAuth2PasswordBearer
+
+from app.core.dependencies import DbDep
+from app.core.security import decode_token
+from app.db.models import User
+from app.repositories.users import UserRepository
+
+bearer = OAuth2PasswordBearer(tokenUrl="/api/v1/auth/token")
+
+
+def unauthorized() -> HTTPException:
+    return HTTPException(401, "Invalid credentials", headers={"WWW-Authenticate": "Bearer"})
+
+
+def get_current_user(token: Annotated[str, Depends(bearer)], db: DbDep) -> User:
+    try:
+        user_id, role = decode_token(token, "access")
+    except ValueError as error:
+        raise unauthorized() from error
+    user = UserRepository(db).by_id(user_id)
+    if user is None or not user.is_active or user.role != role:
+        raise unauthorized()
+    return user
+
+
+CurrentUser = Annotated[User, Depends(get_current_user)]
+
+
+def require_role(role: str) -> Callable:
+    def check(user: CurrentUser) -> User:
+        if user.role != role:
+            raise HTTPException(403, "Insufficient permissions")
+        return user
+    return check

@@ -16,7 +16,8 @@ def install_error_handlers(app: FastAPI) -> None:
         detail = exc.detail
         if not isinstance(detail, list):
             detail = [{"loc": ["request"], "msg": str(detail), "type": "http_error"}]
-        return JSONResponse(status_code=exc.status_code, content={"detail": detail})
+        return JSONResponse(status_code=exc.status_code, content={"detail": detail},
+                            headers=exc.headers)
 
     @app.exception_handler(RequestValidationError)
     async def validation_error(_request: Request, exc: RequestValidationError) -> JSONResponse:
