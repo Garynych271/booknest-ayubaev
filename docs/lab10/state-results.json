@@ -1,0 +1,10 @@
+{
+  "steps": [
+    "single refresh and original request retry after controlled invalid access token",
+    "server 409 mapped to accessible ISBN field",
+    "375px dark theme without horizontal overflow",
+    "loading UI under controlled delayed response",
+    "controlled network failure then Retry success"
+  ],
+  "completed": true
+}
