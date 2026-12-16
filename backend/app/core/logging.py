@@ -4,7 +4,7 @@ from time import perf_counter
 from fastapi import Request, Response
 from starlette.middleware.base import RequestResponseEndpoint
 
-logger = logging.getLogger("uvicorn.access")
+logger = logging.getLogger("uvicorn.error")
 
 
 async def log_request(request: Request, call_next: RequestResponseEndpoint) -> Response:

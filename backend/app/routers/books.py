@@ -1,10 +1,11 @@
 from typing import Annotated
 
-from fastapi import APIRouter, HTTPException, Query, status
+from fastapi import APIRouter, Query, status
 from fastapi.exceptions import RequestValidationError
 from pydantic import ValidationError
 
 from app.core.dependencies import PaginationDep, StoreDep
+from app.core.errors import problem
 from app.repositories.memory import BookRecord, DuplicateISBN
 from app.schemas.book import BookCreate, BookRead, BookUpdate, Genre
 from app.schemas.common import Page
@@ -48,8 +49,8 @@ def list_books(
     sort_books(books, sort)
     total = len(books)
     start = (pagination.page - 1) * pagination.size
-    return Page[BookRead](items=[to_read(book, store) for book in books[start:start + pagination.size]],
-                          total=total, page=pagination.page, size=pagination.size)
+    items = [to_read(book, store) for book in books[start:start + pagination.size]]
+    return Page[BookRead](items=items, total=total, page=pagination.page, size=pagination.size)
 
 
 @router.get("/{book_id}", response_model=BookRead, status_code=200, summary="Детали книги",
@@ -57,7 +58,7 @@ def list_books(
 def get_book(book_id: int, store: StoreDep) -> BookRead:
     book = store.get_book(book_id)
     if book is None:
-        raise HTTPException(status_code=404, detail="Книга не найдена")
+        raise problem(404, ("path", "book_id"), "Книга не найдена")
     return to_read(book, store)
 
 
@@ -66,32 +67,35 @@ def get_book(book_id: int, store: StoreDep) -> BookRead:
                                                     409: {"description": "ISBN уже существует"}})
 def create_book(data: BookCreate, store: StoreDep) -> BookRead:
     if store.get_author(data.author_id) is None:
-        raise HTTPException(status_code=404, detail="Автор не найден")
+        raise problem(404, ("body", "author_id"), "Автор не найден")
     try:
         book = store.create_book(data)
     except DuplicateISBN as error:
-        raise HTTPException(status_code=409, detail="ISBN уже существует") from error
+        raise problem(409, ("body", "isbn"), "ISBN уже существует") from error
     return to_read(book, store)
 
 
-@router.patch("/{book_id}", response_model=BookRead, status_code=200,
-              summary="Изменить книгу", responses={404: {"description": "Книга или автор не найдены"},
-                                                    409: {"description": "ISBN уже существует"}})
+@router.patch(
+    "/{book_id}", response_model=BookRead, status_code=200,
+    summary="Изменить книгу",
+    responses={404: {"description": "Книга или автор не найдены"},
+               409: {"description": "ISBN уже существует"}},
+)
 def update_book(book_id: int, data: BookUpdate, store: StoreDep) -> BookRead:
     current = store.get_book(book_id)
     if current is None:
-        raise HTTPException(status_code=404, detail="Книга не найдена")
+        raise problem(404, ("path", "book_id"), "Книга не найдена")
     changes = data.model_dump(exclude_unset=True)
     try:
         merged = BookCreate.model_validate({**vars(current), **changes})
     except ValidationError as error:
         raise RequestValidationError(error.errors()) from error
     if store.get_author(merged.author_id) is None:
-        raise HTTPException(status_code=404, detail="Автор не найден")
+        raise problem(404, ("body", "author_id"), "Автор не найден")
     try:
         updated = store.replace_book(book_id, merged)
     except DuplicateISBN as error:
-        raise HTTPException(status_code=409, detail="ISBN уже существует") from error
+        raise problem(409, ("body", "isbn"), "ISBN уже существует") from error
     return to_read(updated, store)
 
 
@@ -99,4 +103,4 @@ def update_book(book_id: int, data: BookUpdate, store: StoreDep) -> BookRead:
                summary="Удалить книгу", responses={404: {"description": "Книга не найдена"}})
 def delete_book(book_id: int, store: StoreDep) -> None:
     if not store.delete_book(book_id):
-        raise HTTPException(status_code=404, detail="Книга не найдена")
+        raise problem(404, ("path", "book_id"), "Книга не найдена")

@@ -1,0 +1,27 @@
+{
+  "info": {
+    "name": "BookNest Lab 7 API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000" },
+    { "key": "authorId", "value": "1" },
+    { "key": "bookId", "value": "1" }
+  ],
+  "item": [
+    { "name": "Health 200", "request": { "method": "GET", "url": "{{baseUrl}}/health" } },
+    { "name": "Create author 201", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"name\":\"Stanislaw Lem\",\"bio\":\"Writer\"}" }, "url": "{{baseUrl}}/api/v1/authors" } },
+    { "name": "List authors 200", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/authors?page=1&size=20&sort=name" } },
+    { "name": "Get author 200 or 404", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/authors/{{authorId}}" } },
+    { "name": "Update author 200", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"bio\":\"Science fiction writer\"}" }, "url": "{{baseUrl}}/api/v1/authors/{{authorId}}" } },
+    { "name": "Author books 200", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/authors/{{authorId}}/books?page=1&size=20" } },
+    { "name": "Create book 201", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"title\":\"Solaris\",\"author_id\":1,\"genre\":\"scifi\",\"year\":1961,\"isbn\":\"9780571311571\",\"total_copies\":3}" }, "url": "{{baseUrl}}/api/v1/books" } },
+    { "name": "Duplicate ISBN 409", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"title\":\"Duplicate\",\"author_id\":1,\"genre\":\"scifi\",\"year\":2000,\"isbn\":\"9780571311571\"}" }, "url": "{{baseUrl}}/api/v1/books" } },
+    { "name": "Validation 422", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"title\":\"  \",\"author_id\":1,\"genre\":\"scifi\",\"year\":2000,\"isbn\":\"bad\"}" }, "url": "{{baseUrl}}/api/v1/books" } },
+    { "name": "List books 200", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/books?q=solaris&genre=scifi&available_only=true&page=1&size=20&sort=title,-year" } },
+    { "name": "Get book 200 or 404", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/books/{{bookId}}" } },
+    { "name": "Update book 200", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"available_copies\":0}" }, "url": "{{baseUrl}}/api/v1/books/{{bookId}}" } },
+    { "name": "Delete book 204", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/v1/books/{{bookId}}" } },
+    { "name": "Delete author 204 or 409", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/v1/authors/{{authorId}}" } }
+  ]
+}

@@ -1,10 +1,11 @@
 from typing import Annotated
 
-from fastapi import APIRouter, HTTPException, Query, status
+from fastapi import APIRouter, Query, status
 from fastapi.exceptions import RequestValidationError
 from pydantic import ValidationError
 
 from app.core.dependencies import PaginationDep, StoreDep
+from app.core.errors import problem
 from app.repositories.memory import AuthorHasBooks
 from app.schemas.author import AuthorCreate, AuthorRead, AuthorUpdate
 from app.schemas.book import BookRead
@@ -44,7 +45,7 @@ def create_author(data: AuthorCreate, store: StoreDep) -> AuthorRead:
 def get_author(author_id: int, store: StoreDep) -> AuthorRead:
     author = store.get_author(author_id)
     if author is None:
-        raise HTTPException(status_code=404, detail="Author not found")
+        raise problem(404, ("path", "author_id"), "Author not found")
     return author
 
 
@@ -53,7 +54,7 @@ def get_author(author_id: int, store: StoreDep) -> AuthorRead:
 def update_author(author_id: int, data: AuthorUpdate, store: StoreDep) -> AuthorRead:
     current = store.get_author(author_id)
     if current is None:
-        raise HTTPException(status_code=404, detail="Author not found")
+        raise problem(404, ("path", "author_id"), "Author not found")
     try:
         merged = AuthorCreate.model_validate({**current.model_dump(exclude={"id"}),
                                               **data.model_dump(exclude_unset=True)})
@@ -61,7 +62,7 @@ def update_author(author_id: int, data: AuthorUpdate, store: StoreDep) -> Author
         raise RequestValidationError(error.errors()) from error
     updated = store.replace_author(author_id, merged)
     if updated is None:
-        raise HTTPException(status_code=404, detail="Author not found")
+        raise problem(404, ("path", "author_id"), "Author not found")
     return updated
 
 
@@ -72,9 +73,9 @@ def delete_author(author_id: int, store: StoreDep) -> None:
     try:
         deleted = store.delete_author(author_id)
     except AuthorHasBooks as error:
-        raise HTTPException(status_code=409, detail="Author has books") from error
+        raise problem(409, ("path", "author_id"), "Author has books") from error
     if not deleted:
-        raise HTTPException(status_code=404, detail="Author not found")
+        raise problem(404, ("path", "author_id"), "Author not found")
 
 
 @router.get("/{author_id}/books", response_model=Page[BookRead], status_code=200,
@@ -82,7 +83,7 @@ def delete_author(author_id: int, store: StoreDep) -> None:
 def list_author_books(author_id: int, store: StoreDep, pagination: PaginationDep) -> Page[BookRead]:
     author = store.get_author(author_id)
     if author is None:
-        raise HTTPException(status_code=404, detail="Author not found")
+        raise problem(404, ("path", "author_id"), "Author not found")
     books = sorted((book for book in store.list_books() if book.author_id == author_id),
                    key=lambda book: book.id)
     total = len(books)
