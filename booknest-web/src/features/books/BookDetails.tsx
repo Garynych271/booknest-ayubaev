@@ -39,6 +39,7 @@ export function BookDetails({ id, wishlist, storageAvailable, onToggle }: BookDe
         <dt>Экземпляры</dt><dd><Badge variant={book.available ? 'ok' : 'warn'}>{book.available ? 'Есть свободные' : 'Нет свободных'}</Badge></dd>
       </dl>
       <Button aria-pressed={saved} onClick={() => onToggle(book)}>{saved ? 'В моём списке' : 'Хочу прочитать'}</Button>
+      {user && book.available && <p><Link to={`/loan?book=${encodeURIComponent(book.id)}`}>Выдать книгу</Link></p>}
       {user?.role === 'librarian' && <p><Link to={editBookPath(book.id)}>Редактировать запись</Link></p>}
       {user?.role === 'librarian' && <p><Button disabled={deleting} onClick={() => {
         if (!window.confirm(`Удалить книгу «${book.title}»?`)) return;

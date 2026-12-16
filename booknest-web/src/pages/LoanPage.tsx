@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { LoanForm } from '../features/loans/LoanForm';
+import { ServerLoanForm } from '../features/loans/ServerLoanForm';
 
 export function LoanPage() {
   return <main className="main">
@@ -8,7 +8,7 @@ export function LoanPage() {
       <li><span aria-current="page">Выдача книги</span></li>
     </ol></nav>
     <h1>Выдача книги</h1>
-    <p className="form-note">Учебная форма сохраняет выдачу локально. Ответы 422 и 409 воспроизводит mock API; реального сервера пока нет.</p>
-    <LoanForm />
+    <p className="form-note">Книга будет выдана текущему пользователю. Возврат доступен на странице выдачи.</p>
+    <ServerLoanForm />
   </main>;
 }

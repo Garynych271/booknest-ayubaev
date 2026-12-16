@@ -41,18 +41,23 @@ export function errorMessage(error: unknown, online = true): string {
     if (error.kind === 'timeout') return 'Сервис не ответил за 20 секунд. Повторите запрос.';
     if (error.kind === 'data') return 'API вернул некорректные данные. Повторите запрос позже.';
   }
-  return online ? 'Не удалось связаться с Open Library. Проверьте соединение и повторите.' : 'Нет подключения к сети. Подключитесь и повторите запрос.';
+  if (error instanceof AuthApiError) return error.message;
+  return online ? 'Не удалось связаться с сервером BookNest. Повторите запрос.' : 'Нет подключения к сети. Подключитесь и повторите запрос.';
 }
 
 const AUTH_TOKENS_KEY = 'booknest.auth.tokens.v1';
-const API_URL = import.meta.env.VITE_BOOKNEST_API_URL ?? 'http://127.0.0.1:8000';
+export const API_URL = import.meta.env.VITE_API_BASE_URL || '/api/v1';
 interface AuthTokens { access_token: string; refresh_token: string; token_type: 'bearer' }
 let volatileTokens: AuthTokens | null = null;
 
 export class AuthApiError extends Error {
   readonly status: number;
-  constructor(status: number, message: string) {
+  readonly code: string;
+  readonly details: Array<{ loc?: Array<string | number>; msg?: string }>;
+  readonly requestId: string | null;
+  constructor(status: number, message: string, code = 'network_error', details: AuthApiError['details'] = [], requestId: string | null = null) {
     super(message); this.name = 'AuthApiError'; this.status = status;
+    this.code = code; this.details = details; this.requestId = requestId;
   }
 }
 
@@ -78,16 +83,26 @@ export function saveTokens(tokens: AuthTokens | null): void {
 let refreshInFlight: Promise<string> | null = null;
 
 async function responseJson(response: Response): Promise<unknown> {
-  if (!response.ok) throw new AuthApiError(response.status, response.status === 401
-    ? 'Неверные учётные данные или срок действия токена истёк.'
-    : `Сервер вернул HTTP ${response.status}.`);
+  if (!response.ok) {
+    let body: unknown;
+    try { body = await response.json(); } catch { body = null; }
+    const value = body && typeof body === 'object' ? body as Record<string, unknown> : {};
+    const details = Array.isArray(value.details) ? value.details as AuthApiError['details'] : [];
+    const message = response.status === 401 ? 'Неверные учётные данные или срок действия сеанса истёк.'
+      : response.status === 403 ? 'Недостаточно прав для этой операции.'
+      : typeof value.message === 'string' ? value.message
+      : response.status >= 500 ? 'Сервис временно недоступен.' : `Сервер вернул HTTP ${response.status}.`;
+    throw new AuthApiError(response.status, message, typeof value.code === 'string' ? value.code : 'http_error',
+      details, response.headers.get('X-Request-ID'));
+  }
+  if (response.status === 204) return null;
   return response.json() as Promise<unknown>;
 }
 
 async function refreshAccess(): Promise<string> {
   const tokens = readTokens();
   if (!tokens) throw new AuthApiError(401, 'Войдите в аккаунт.');
-  const response = await fetch(new URL('/api/v1/auth/refresh', API_URL), {
+  const response = await fetch(new URL(`${API_URL}/auth/refresh`, window.location.origin), {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ refresh_token: tokens.refresh_token }),
   });
@@ -98,15 +113,20 @@ async function refreshAccess(): Promise<string> {
 }
 
 export async function authRequest(path: string, init: RequestInit = {}, secured = true): Promise<unknown> {
-  const url = new URL(path, API_URL);
-  if (url.origin !== new URL(API_URL).origin || !url.pathname.startsWith('/api/v1/')) {
+  const url = new URL(path, window.location.origin);
+  if (url.origin !== window.location.origin || !url.pathname.startsWith(`${API_URL}/`)) {
     throw new AuthApiError(0, 'Invalid API origin');
   }
   const send = (token: string | null) => fetch(url, {
     ...init, headers: { Accept: 'application/json', ...init.headers,
       ...(token ? { Authorization: `Bearer ${token}` } : {}) },
   });
-  let response = await send(secured ? readTokens()?.access_token ?? null : null);
+  let response: Response;
+  try { response = await send(secured ? readTokens()?.access_token ?? null : null); }
+  catch (error) {
+    if (init.signal?.aborted) throw error;
+    throw new AuthApiError(0, 'Не удалось связаться с сервером BookNest.');
+  }
   if (secured && response.status === 401 && readTokens()?.refresh_token) {
     try {
       refreshInFlight ??= refreshAccess().finally(() => { refreshInFlight = null; });
@@ -115,7 +135,7 @@ export async function authRequest(path: string, init: RequestInit = {}, secured 
   }
   if (secured && response.status === 401) {
     saveTokens(null);
-    window.dispatchEvent(new Event('booknest:unauthorized'));
+    window.dispatchEvent(new CustomEvent('booknest:unauthorized', { detail: { from: window.location.pathname + window.location.search } }));
   }
   return responseJson(response);
 }
