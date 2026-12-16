@@ -1,7 +1,7 @@
 {
-  "measured_at_utc": "2026-12-16T13:44:08.758975+00:00",
+  "measured_at_utc": "2026-12-16T13:48:37.610456+00:00",
   "base_url": "http://127.0.0.1:8000",
-  "python": "3.11.1 (tags/v3.11.1:a7a450f, Dec  6 2022, 19:58:39) [MSC v.1934 64 bit (AMD64)]",
+  "python": "3.12.16 (main, Dec 15 2026, 20:46:48) [MSC v.1944 64 bit (AMD64)]",
   "results": [
     {
       "scenario": "health",
