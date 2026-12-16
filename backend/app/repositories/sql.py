@@ -193,3 +193,19 @@ class LoanRepository:
         self.db.add(loan)
         self.db.flush()
         return loan
+
+    def list(self, page: int, size: int) -> tuple[list[Loan], int]:
+        total = self.db.scalar(select(func.count(Loan.id))) or 0
+        items = list(self.db.scalars(select(Loan).order_by(Loan.id)
+                                     .offset((page - 1) * size).limit(size)))
+        return items, total
+
+    def return_loan(self, loan_id: int, returned_at: datetime) -> bool:
+        book_id = self.db.scalar(update(Loan).where(Loan.id == loan_id,
+                                                   Loan.returned_at.is_(None))
+                                 .values(returned_at=returned_at).returning(Loan.book_id))
+        if book_id is None:
+            return False
+        self.db.execute(update(Book).where(Book.id == book_id)
+                        .values(available_copies=Book.available_copies + 1))
+        return True

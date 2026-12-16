@@ -2,13 +2,13 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import API_PREFIX, APP_DESCRIPTION, APP_TITLE, APP_VERSION
-from app.core.security import settings
 from app.core.errors import install_error_handlers
 from app.core.logging import log_request
+from app.core.security import settings
+from app.routers.auth import router as auth_router
 from app.routers.authors import router as authors_router
 from app.routers.books import router as books_router
 from app.routers.loans import router as loans_router
-from app.routers.auth import router as auth_router
 
 app = FastAPI(title=APP_TITLE, version=APP_VERSION, description=APP_DESCRIPTION)
 app.add_middleware(CORSMiddleware, allow_origins=settings().cors_origins,

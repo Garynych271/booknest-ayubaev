@@ -11,7 +11,8 @@ class RegisterRequest(BaseModel):
     @field_validator("password")
     @classmethod
     def password_policy(cls, value: str) -> str:
-        if len(value.encode("utf-8")) > 72 or not any(ch.isalpha() for ch in value) or not any(ch.isdigit() for ch in value):
+        if (len(value.encode("utf-8")) > 72 or not any(ch.isalpha() for ch in value)
+                or not any(ch.isdigit() for ch in value)):
             raise ValueError("Password needs letters and digits and must fit in 72 UTF-8 bytes")
         return value
 

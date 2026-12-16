@@ -1,11 +1,12 @@
-from typing import Annotated, Callable
+from collections.abc import Callable
+from typing import Annotated
 
 from fastapi import Depends, HTTPException
 from fastapi.security import OAuth2PasswordBearer
 
 from app.core.dependencies import DbDep
 from app.core.security import decode_token
-from app.db.models import User
+from app.db.models import Loan, User
 from app.repositories.users import UserRepository
 
 bearer = OAuth2PasswordBearer(tokenUrl="/api/v1/auth/token")
@@ -35,3 +36,13 @@ def require_role(role: str) -> Callable:
             raise HTTPException(403, "Insufficient permissions")
         return user
     return check
+
+
+def get_owned_loan(loan_id: int, user: CurrentUser, db: DbDep) -> Loan:
+    loan = db.get(Loan, loan_id)
+    if loan is None or (user.role != "librarian" and loan.user_id != user.id):
+        raise HTTPException(404, "Loan not found")
+    return loan
+
+
+OwnedLoan = Annotated[Loan, Depends(get_owned_loan)]

@@ -37,7 +37,11 @@ def verify_password(password: str, password_hash: str) -> bool:
 
 def create_token(user_id: int, role: str, token_type: TokenType) -> str:
     now = datetime.now(UTC)
-    ttl = settings().access_token_seconds if token_type == "access" else settings().refresh_token_seconds
+    ttl = (
+        settings().access_token_seconds
+        if token_type == "access"
+        else settings().refresh_token_seconds
+    )
     payload = {"sub": str(user_id), "role": role, "iat": now, "exp": now + timedelta(seconds=ttl),
                "type": token_type}
     return jwt.encode(payload, settings().secret_key, algorithm="HS256")
