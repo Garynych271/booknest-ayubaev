@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { PAGE_SIZE } from '../../api/books';
+import { PAGE_SIZE } from '../../api/catalog';
 import { useBooks } from '../books/useBooks';
 import type { Book, Filters, RequestState, SavedBook, SearchResult } from '../../types';
 import { FiltersPanel } from './FiltersPanel';
@@ -39,6 +39,6 @@ export function CatalogView(props: CatalogViewProps) {
         <Pagination page={page} totalPages={totalPages} onChange={onPageChange} />
       </div>}
     </section>
-    <aside className="club-note"><h2>Правило книжного клуба</h2><p>Книги клуба выдаются на 14 дней. Электронная доступность поступает из Open Library и не означает свободный экземпляр клуба.</p></aside>
+    <aside className="club-note"><h2>Правило книжного клуба</h2><p>Срок возврата выбирается при выдаче. Доступность показывает число свободных экземпляров BookNest.</p></aside>
   </main>;
 }

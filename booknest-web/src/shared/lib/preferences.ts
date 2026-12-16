@@ -3,7 +3,7 @@ import { record } from './values';
 import { books as legacyBooks } from '../../../../data/books.js';
 
 export const API_STORAGE_KEY = 'booknest.catalog.v2';
-export const genres: Record<Genre, string> = { '': 'Все жанры', 'science-fiction': 'Научная фантастика', novel: 'Роман', 'non-fiction': 'Нон-фикшн', history: 'История', programming: 'Программирование' };
+export const genres: Record<Genre, string> = { '': 'Все жанры', 'science-fiction': 'Научная фантастика', novel: 'Роман', 'non-fiction': 'Нон-фикшн', history: 'История', programming: 'Программирование', poetry: 'Поэзия' };
 export const sorts: Record<Sort, string> = { title: 'По названию', 'year-desc': 'Сначала новые', 'rating-desc': 'По рейтингу' };
 export const defaultFilters = (): Filters => ({ query: '', genre: '', sort: 'title', available: false });
 export const isGenre = (value: unknown): value is Genre => typeof value === 'string' && Object.hasOwn(genres, value);
