@@ -1,6 +1,7 @@
 from datetime import UTC, datetime
 
 from fastapi.exceptions import RequestValidationError
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.errors import problem
@@ -31,8 +32,12 @@ class LoanService:
             raise problem(404, ("body", "book_id"), "Книга не найдена")
         if not self.loans.reserve(data.book_id):
             raise problem(409, ("body", "book_id"), "Нет доступных экземпляров")
-        loan = self.loans.issue(data.book_id, data.user_id, issued_at, data.due_at)
-        self.db.commit()
+        try:
+            loan = self.loans.issue(data.book_id, data.user_id, issued_at, data.due_at)
+            self.db.commit()
+        except IntegrityError as error:
+            self.db.rollback()
+            raise problem(409, ("body", "book_id"), "Выдачу не удалось сохранить") from error
         return LoanRead(
             id=loan.id,
             book_id=loan.book_id,
