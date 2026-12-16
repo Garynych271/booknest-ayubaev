@@ -1,8 +1,12 @@
 from fastapi import FastAPI
 
-from app.config import APP_DESCRIPTION, APP_TITLE, APP_VERSION
+from app.config import API_PREFIX, APP_DESCRIPTION, APP_TITLE, APP_VERSION
+from app.repositories.memory import MemoryStore
+from app.routers.books import router as books_router
 
 app = FastAPI(title=APP_TITLE, version=APP_VERSION, description=APP_DESCRIPTION)
+app.state.store = MemoryStore()
+app.include_router(books_router, prefix=API_PREFIX)
 
 
 @app.get("/health", response_model=dict[str, str], status_code=200, tags=["health"])
