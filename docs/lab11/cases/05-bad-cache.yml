@@ -1,0 +1,5 @@
+services:
+  api:
+    build:
+      context: ./backend
+      dockerfile: ../docs/lab11/cases/Dockerfile.bad-cache
