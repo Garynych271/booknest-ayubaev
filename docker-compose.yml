@@ -34,7 +34,9 @@ services:
     networks: [app]
 
   web:
-    build: ./booknest-web
+    build:
+      context: .
+      dockerfile: booknest-web/Dockerfile
     restart: unless-stopped
     ports:
       - "127.0.0.1:${WEB_PORT:-8080}:80"

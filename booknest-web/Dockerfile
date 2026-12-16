@@ -1,12 +1,14 @@
 FROM node:22-alpine AS build
-WORKDIR /app
+WORKDIR /app/booknest-web
 
-COPY package.json package-lock.json ./
+COPY booknest-web/package.json booknest-web/package-lock.json ./
 RUN npm ci
-COPY . .
+COPY booknest-web/ ./
+COPY data/books.js /app/data/books.js
+COPY data/books.d.ts /app/data/books.d.ts
 RUN npm run build
 
 FROM nginx:1.27-alpine AS runtime
-COPY nginx.conf /etc/nginx/conf.d/default.conf
-COPY --from=build /app/dist /usr/share/nginx/html
+COPY booknest-web/nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/booknest-web/dist /usr/share/nginx/html
 EXPOSE 80
