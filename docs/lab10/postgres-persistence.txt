@@ -1,0 +1,5 @@
+ id |            title            | available_copies | loan_id | returned 
+----+-----------------------------+------------------+---------+----------
+ 32 | Integration 36e0bb27 edited |                1 |      21 | t
+(1 row)
+

@@ -1,0 +1,3 @@
+HTTP status: 200
+X-Request-ID: d35249727505465686bf25a8b2ba44a6
+server log: INFO:     request_id=d35249727505465686bf25a8b2ba44a6 GET /api/v1/books 200 14.4ms

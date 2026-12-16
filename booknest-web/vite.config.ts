@@ -1,8 +1,10 @@
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), 'VITE_')
+  return {
   plugins: [
     react(),
     {
@@ -14,4 +16,6 @@ export default defineConfig({
       },
     },
   ],
+  server: env.VITE_API_TARGET ? { proxy: { '/api': { target: env.VITE_API_TARGET, changeOrigin: true } } } : undefined,
+  }
 })

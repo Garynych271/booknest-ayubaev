@@ -1,6 +1,6 @@
 import { useCallback, useMemo } from 'react';
-import { MIN_QUERY, searchBooks } from '../../api/books';
-import { getBookDetails, getEditableBook } from '../../api/bookRecords';
+import { MIN_QUERY, searchCatalog, getCatalogBook } from '../../api/catalog';
+import { getEditableBook } from '../../api/bookRecords';
 import type { BookDetail, Filters, SearchResult } from '../../types';
 import { useDebounce } from '../../shared/hooks/useDebounce';
 import { useFetch } from '../../shared/hooks/useFetch';
@@ -18,11 +18,11 @@ export interface BooksState {
 export function useBooks(filters: Filters, page: number): BooksState {
   const { query, genre, sort, available } = filters;
   const debouncedQuery = useDebounce(query, 350);
-  const isTooShort = query.trim().length < MIN_QUERY;
+  const isTooShort = query.trim().length > 0 && query.trim().length < MIN_QUERY;
   const isDebouncing = !isTooShort && debouncedQuery !== query;
   const apiFilters = useMemo<Filters>(() => ({ query: debouncedQuery, genre, sort, available }), [available, debouncedQuery, genre, sort]);
   const key = JSON.stringify([apiFilters, page]);
-  const fetcher = useCallback((signal: AbortSignal) => searchBooks(apiFilters, page, { signal }), [apiFilters, page]);
+  const fetcher = useCallback((signal: AbortSignal) => searchCatalog(apiFilters, page, signal), [apiFilters, page]);
   const request = useFetch(key, fetcher, !isTooShort && !isDebouncing);
 
   return {
@@ -37,7 +37,7 @@ export function useBooks(filters: Filters, page: number): BooksState {
 export function useBook(id: string | null): FetchState<BookDetail> {
   const fetcher = useCallback((signal: AbortSignal): Promise<BookDetail> => {
     if (id === null) return Promise.reject(new Error('Book identifier is missing'));
-    return getBookDetails(id, { signal });
+    return getCatalogBook(id, signal);
   }, [id]);
   return useFetch(id ?? '', fetcher, id !== null);
 }

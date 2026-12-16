@@ -1,0 +1,13 @@
+
+> booknest-web@0.0.0 test
+> vitest run
+
+
+ RUN  v5.0.5 C:/Users/User/Desktop/Новая папка/лабы2/курс 3/веб тех/booknest/booknest-ayubaev/booknest-web
+
+
+ Test Files  11 passed (11)
+      Tests  38 passed (38)
+   Start at  22:41:52
+   Duration  15.83s (environment 82%, import 13%, tests 3%, transform 1%)
+

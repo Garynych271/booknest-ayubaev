@@ -8,8 +8,8 @@ import { WishlistPage } from '../src/pages/WishlistPage';
 afterEach(cleanup);
 
 const books: SavedBook[] = [
-  { id: 'OL109524W', title: 'Solaris', author: 'Stanislaw Lem' },
-  { id: 'OL999W', title: 'Dune', author: 'Frank Herbert' },
+  { id: 'BN-42', title: 'Solaris', author: 'Stanislaw Lem' },
+  { id: 'BN-43', title: 'Dune', author: 'Frank Herbert' },
 ];
 
 function makeRouter(url: string) {

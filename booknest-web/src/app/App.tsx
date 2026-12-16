@@ -12,7 +12,7 @@ import { LoginPage } from '../pages/LoginPage';
 import { RegisterPage } from '../pages/RegisterPage';
 import { LoanPage } from '../pages/LoanPage';
 import { NotFoundPage } from '../pages/NotFoundPage';
-import { LoanDetailsPage } from '../pages/LoanDetailsPage';
+import { ServerLoanDetailsPage } from '../pages/ServerLoanDetailsPage';
 
 export default function App() {
   const [loaded] = useState(loadPreferences);
@@ -37,7 +37,7 @@ export default function App() {
       <Route path="login" element={<LoginPage />} />
       <Route path="register" element={<RegisterPage />} />
       <Route path="loan" element={<RequireAuth><LoanPage /></RequireAuth>} />
-      <Route path="loans/:loanId" element={<RequireAuth><LoanDetailsPage /></RequireAuth>} />
+      <Route path="loans/:loanId" element={<RequireAuth><ServerLoanDetailsPage /></RequireAuth>} />
       <Route path="*" element={<NotFoundPage />} />
     </Route>
   </Routes>;

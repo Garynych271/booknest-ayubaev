@@ -1,0 +1,34 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+__________________ test_loan_conflict_keeps_one_active_copy ___________________
+
+client = <starlette.testclient.TestClient object at 0x000001552C459100>
+member_token = '[REDACTED: ephemeral test JWT]'
+
+    def test_loan_conflict_keeps_one_active_copy(client: TestClient, member_token: str) -> None:
+        author = client.post(f"{BASE}/authors", json={"name": "Loan Author"}).json()
+        book = client.post(f"{BASE}/books", json={"title": "Last Copy", "author_id": author["id"],
+            "genre": "cs", "year": 2024, "isbn": "9781234567890", "total_copies": 1}).json()
+        headers = {"Authorization": f"Bearer {member_token}"}
+        data = {"book_id": book["id"], "due_at": (datetime.now(UTC) + timedelta(days=7)).isoformat()}
+        first = client.post(f"{BASE}/loans", json=data, headers=headers)
+        second = client.post(f"{BASE}/loans", json=data, headers=headers)
+>       assert first.status_code == 201 and second.status_code == 409
+E       assert (201 == 201 and 404 == 409)
+E        +  where 201 = <Response [201 Created]>.status_code
+E        +  and   404 = <Response [404 Not Found]>.status_code
+
+tests\test_integration.py:59: AssertionError
+============================== warnings summary ===============================
+..\..\..\..\..\..\..\..\AppData\Local\Temp\booknest-lab8b-venv\Lib\site-packages\starlette\formparsers.py:12
+  C:\Users\User\AppData\Local\Temp\booknest-lab8b-venv\Lib\site-packages\starlette\formparsers.py:12: PendingDeprecationWarning: Please use `import python_multipart` instead.
+    import multipart
+
+..\..\..\..\..\..\..\..\AppData\Local\Temp\booknest-lab8b-venv\Lib\site-packages\starlette\testclient.py:40
+  C:\Users\User\AppData\Local\Temp\booknest-lab8b-venv\Lib\site-packages\starlette\testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_integration.py::test_loan_conflict_keeps_one_active_copy - ...
+1 failed, 2 warnings in 1.45s

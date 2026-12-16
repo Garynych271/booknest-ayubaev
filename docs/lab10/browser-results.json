@@ -1,0 +1,17 @@
+{
+  "steps": [
+    "member registration and catalog",
+    "librarian create book",
+    "librarian edit book",
+    "server-side catalog search",
+    "member issue loan",
+    "member return loan",
+    "logout",
+    "missing-book error state",
+    "empty catalog state",
+    "375/768/1440 responsive overflow"
+  ],
+  "failures": [],
+  "responseErrors": [],
+  "completed": true
+}

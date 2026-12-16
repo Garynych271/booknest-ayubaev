@@ -1,4 +1,4 @@
-export type Genre = '' | 'science-fiction' | 'novel' | 'non-fiction' | 'history' | 'programming';
+export type Genre = '' | 'science-fiction' | 'novel' | 'non-fiction' | 'history' | 'programming' | 'poetry';
 export type Author = string;
 export type Sort = 'title' | 'year-desc' | 'rating-desc';
 export type Theme = 'light' | 'dark';

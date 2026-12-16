@@ -19,6 +19,7 @@ class BookBase(BaseModel):
     genre: Genre
     year: int = Field(ge=1450, le=2100)
     isbn: str = Field(pattern=r"^\d{13}$", examples=["9780571311571"])
+    summary: str | None = Field(default=None, max_length=1000)
 
     @field_validator("title")
     @classmethod
@@ -45,6 +46,7 @@ class BookUpdate(BaseModel):
     genre: Genre | None = None
     year: int | None = Field(default=None, ge=1450, le=2100)
     isbn: str | None = Field(default=None, pattern=r"^\d{13}$")
+    summary: str | None = Field(default=None, max_length=1000)
     author_id: int | None = Field(default=None, gt=0)
     total_copies: int | None = Field(default=None, ge=1, le=100)
     available_copies: int | None = Field(default=None, ge=0, le=100)

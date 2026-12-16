@@ -6,7 +6,7 @@ import { record, strings, finite } from '../shared/lib/values';
 export const PAGE_SIZE = 20;
 export const MIN_QUERY = 2;
 const fields = 'key,title,author_name,first_publish_year,subject,ebook_access,ratings_average,cover_i';
-const subjects: Record<Genre, string> = { '': '', 'science-fiction': 'science fiction', novel: 'fiction', 'non-fiction': 'nonfiction', history: 'history', programming: 'programming' };
+const subjects: Record<Genre, string> = { '': '', 'science-fiction': 'science fiction', novel: 'fiction', 'non-fiction': 'nonfiction', history: 'history', programming: 'programming', poetry: 'poetry' };
 const sorts: Record<Sort, string> = { title: 'title', 'year-desc': 'new', 'rating-desc': 'rating' };
 const quote = (value: string): string => `"${value.replace(/[\\"]/g, '\\$&')}"`;
 export function normalizeBook(value: unknown): Book | null {

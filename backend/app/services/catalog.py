@@ -25,6 +25,7 @@ def book_read(book: Book) -> BookRead:
         genre=genre,
         year=book.year,
         isbn=book.isbn,
+        summary=book.summary,
         total_copies=book.total_copies,
         available_copies=book.available_copies,
     )
@@ -135,6 +136,7 @@ class BookService:
             "genre": next(g.code for g in item.genres if g.id == item.primary_genre_id),
             "year": item.year,
             "isbn": item.isbn,
+            "summary": item.summary,
             "author_id": item.author_id,
             "total_copies": item.total_copies,
             "available_copies": item.available_copies,
