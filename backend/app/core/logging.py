@@ -3,7 +3,10 @@ from time import perf_counter
 from uuid import uuid4
 
 from fastapi import Request, Response
+from fastapi.responses import JSONResponse
 from starlette.middleware.base import RequestResponseEndpoint
+
+from app.core.errors import error_body
 
 logger = logging.getLogger("uvicorn.error")
 
@@ -13,7 +16,12 @@ async def log_request(request: Request, call_next: RequestResponseEndpoint) -> R
     started = perf_counter()
     status = 500
     try:
-        response = await call_next(request)
+        try:
+            response = await call_next(request)
+        except Exception:
+            logger.exception("request_id=%s unhandled request", request.state.request_id)
+            response = JSONResponse(status_code=500, content=error_body(
+                request, "internal_error", "Сервис временно недоступен.", []))
         status = response.status_code
         response.headers["X-Request-ID"] = request.state.request_id
         return response

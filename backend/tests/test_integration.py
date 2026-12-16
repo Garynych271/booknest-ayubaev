@@ -5,6 +5,9 @@ from datetime import UTC, datetime, timedelta
 import pytest
 from fastapi.testclient import TestClient
 
+from app.core.dependencies import get_book_service
+from app.main import app
+
 BASE = "/api/v1"
 
 
@@ -27,6 +30,26 @@ def test_book_summary_and_correlated_errors(client: TestClient) -> None:
     assert "Traceback" not in duplicate.text
     fetched = client.get(f"{BASE}/books/{created.json()['id']}")
     assert fetched.json()["summary"] == payload["summary"]
+
+
+def test_unmatched_route_and_internal_error_are_correlated(client: TestClient) -> None:
+    missing = client.get(f"{BASE}/not-a-route")
+    assert missing.status_code == 404
+    assert missing.json()["code"] == "not_found"
+    assert missing.json()["request_id"] == missing.headers["x-request-id"]
+
+    def fail():
+        raise RuntimeError("private diagnostic marker")
+
+    app.dependency_overrides[get_book_service] = fail
+    try:
+        broken = client.get(f"{BASE}/books")
+    finally:
+        app.dependency_overrides.pop(get_book_service, None)
+    assert broken.status_code == 500
+    assert broken.json() == {"code": "internal_error", "message": "Сервис временно недоступен.",
+                             "details": [], "request_id": broken.headers["x-request-id"]}
+    assert "private diagnostic marker" not in broken.text
 
 
 @pytest.mark.parametrize("role,operation,expected", [
