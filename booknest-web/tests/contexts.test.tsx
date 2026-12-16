@@ -7,7 +7,7 @@ import { useAuth } from '../src/shared/contexts/auth';
 import { ThemeProvider } from '../src/shared/contexts/ThemeProvider';
 import { THEME_STORAGE_KEY, useTheme } from '../src/shared/contexts/theme';
 
-beforeEach(() => localStorage.clear());
+beforeEach(() => { localStorage.clear(); sessionStorage.clear(); });
 
 describe('global contexts', () => {
   it('reads, toggles and persists the theme', async () => {
@@ -20,10 +20,11 @@ describe('global contexts', () => {
     await waitFor(() => expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('light'));
   });
 
-  it('provides only the local current-user stub', () => {
+  it('starts as a guest without stored tokens', async () => {
     const wrapper = ({ children }: PropsWithChildren) => <AuthProvider>{children}</AuthProvider>;
     const { result } = renderHook(useAuth, { wrapper });
-    expect(result.current.user).toEqual({ id: 'local-reader', displayName: 'Учебный читатель', role: 'reader' });
-    expect(Object.keys(result.current)).toEqual(['user', 'signIn', 'signOut']);
+    await waitFor(() => expect(result.current.ready).toBe(true));
+    expect(result.current.user).toBeNull();
+    expect(Object.keys(result.current)).toEqual(['user', 'ready', 'signIn', 'register', 'signOut']);
   });
 });

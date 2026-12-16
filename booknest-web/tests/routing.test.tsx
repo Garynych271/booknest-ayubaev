@@ -3,7 +3,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import { RequireAuth } from '../src/app/RequireAuth';
-import { AuthContext, localUser } from '../src/shared/contexts/auth';
+import { AuthContext } from '../src/shared/contexts/auth';
 import { readCatalogParams, writeCatalogParams } from '../src/features/catalog/searchParams';
 import type { AuthContextValue } from '../src/shared/contexts/auth';
 
@@ -13,7 +13,7 @@ function LocationView() {
 }
 
 function renderProtected(user: AuthContextValue['user']) {
-  const auth: AuthContextValue = { user, signIn: vi.fn(), signOut: vi.fn() };
+  const auth: AuthContextValue = { user, ready: true, signIn: vi.fn(), register: vi.fn(), signOut: vi.fn() };
   return render(
     <MemoryRouter initialEntries={['/wishlist']}>
       <AuthContext.Provider value={auth}>
@@ -32,8 +32,8 @@ describe('routing contracts', () => {
     await waitFor(() => expect(screen.getByText('/login|')).toBeTruthy());
   });
 
-  it('renders a protected route for the local user', () => {
-    renderProtected(localUser);
+  it('renders a protected route for an authenticated member', () => {
+    renderProtected({ id: 1, email: 'member@example.test', displayName: 'member', role: 'member', is_active: true });
     expect(screen.getByRole('heading', { name: 'Wishlist' })).toBeTruthy();
   });
 

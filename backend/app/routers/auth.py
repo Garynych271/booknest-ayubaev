@@ -31,7 +31,7 @@ def register(data: RegisterRequest, db: DbDep) -> UserRead:
 @router.post("/token", response_model=Tokens)
 def token(form: Annotated[OAuth2PasswordRequestForm, Depends()], db: DbDep) -> Tokens:
     user = UserRepository(db).by_email(form.username)
-    if not user or not user.password_hash or not user.is_active:
+    if not user or not user.password_hash or not user.is_active or len(form.password.encode()) > 72:
         raise unauthorized()
     if not verify_password(form.password, user.password_hash):
         raise unauthorized()
