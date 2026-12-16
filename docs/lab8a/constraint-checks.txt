@@ -1,0 +1,9 @@
+Invalid 1: missing author (FOREIGN KEY)
+Invalid 2: duplicate ISBN (UNIQUE)
+Invalid 3: due date precedes issue date (CHECK)
+Counts after rejected INSERTs
+ books | loans 
+-------+-------
+    30 |    20
+(1 row)
+

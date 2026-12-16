@@ -1,0 +1,47 @@
+﻿Before transaction
+ available_copies 
+------------------
+                3
+(1 row)
+
+ loan_count 
+------------
+          0
+(1 row)
+
+BEGIN
+ id | available_copies 
+----+------------------
+ 30 |                2
+(1 row)
+
+UPDATE 1
+ id | book_id | user_id 
+----+---------+---------
+ 24 |      30 |       9
+(1 row)
+
+INSERT 0 1
+During transaction
+ available_copies 
+------------------
+                2
+(1 row)
+
+ loan_count 
+------------
+          1
+(1 row)
+
+ROLLBACK
+After ROLLBACK
+ available_copies 
+------------------
+                3
+(1 row)
+
+ loan_count 
+------------
+          0
+(1 row)
+
