@@ -1,0 +1,277 @@
+{
+  "measured_at_utc": "2026-12-16T13:48:37.610456+00:00",
+  "base_url": "http://127.0.0.1:8000",
+  "python": "3.12.16 (main, Dec 15 2026, 20:46:48) [MSC v.1944 64 bit (AMD64)]",
+  "results": [
+    {
+      "scenario": "health",
+      "method": "GET",
+      "path": "/health",
+      "expected": 200,
+      "actual": 200,
+      "response": {
+        "status": "ok"
+      }
+    },
+    {
+      "scenario": "create author",
+      "method": "POST",
+      "path": "/api/v1/authors",
+      "expected": 201,
+      "actual": 201,
+      "response": {
+        "name": "Stanislaw Lem",
+        "bio": null,
+        "id": 1
+      }
+    },
+    {
+      "scenario": "create book",
+      "method": "POST",
+      "path": "/api/v1/books",
+      "expected": 201,
+      "actual": 201,
+      "response": {
+        "title": "Solaris",
+        "genre": "scifi",
+        "year": 1961,
+        "isbn": "9780571311571",
+        "id": 1,
+        "author_id": 1,
+        "author": {
+          "name": "Stanislaw Lem",
+          "bio": null,
+          "id": 1
+        },
+        "total_copies": 2,
+        "available_copies": 2
+      }
+    },
+    {
+      "scenario": "duplicate ISBN",
+      "method": "POST",
+      "path": "/api/v1/books",
+      "expected": 409,
+      "actual": 409,
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "body",
+              "isbn"
+            ],
+            "msg": "ISBN уже существует",
+            "type": "conflict"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "validation error",
+      "method": "POST",
+      "path": "/api/v1/books",
+      "expected": 422,
+      "actual": 422,
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "body",
+              "title"
+            ],
+            "msg": "Value error, Название не может состоять из пробелов",
+            "type": "value_error"
+          },
+          {
+            "loc": [
+              "body",
+              "isbn"
+            ],
+            "msg": "String should match pattern '^\\d{13}$'",
+            "type": "string_pattern_mismatch"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "filtered page",
+      "method": "GET",
+      "path": "/api/v1/books?genre=scifi&page=1&size=1",
+      "expected": 200,
+      "actual": 200,
+      "response": {
+        "items": [
+          {
+            "title": "Solaris",
+            "genre": "scifi",
+            "year": 1961,
+            "isbn": "9780571311571",
+            "id": 1,
+            "author_id": 1,
+            "author": {
+              "name": "Stanislaw Lem",
+              "bio": null,
+              "id": 1
+            },
+            "total_copies": 2,
+            "available_copies": 2
+          }
+        ],
+        "total": 1,
+        "page": 1,
+        "size": 1
+      }
+    },
+    {
+      "scenario": "author books",
+      "method": "GET",
+      "path": "/api/v1/authors/1/books",
+      "expected": 200,
+      "actual": 200,
+      "response": {
+        "items": [
+          {
+            "title": "Solaris",
+            "genre": "scifi",
+            "year": 1961,
+            "isbn": "9780571311571",
+            "id": 1,
+            "author_id": 1,
+            "author": {
+              "name": "Stanislaw Lem",
+              "bio": null,
+              "id": 1
+            },
+            "total_copies": 2,
+            "available_copies": 2
+          }
+        ],
+        "total": 1,
+        "page": 1,
+        "size": 20
+      }
+    },
+    {
+      "scenario": "patch book",
+      "method": "PATCH",
+      "path": "/api/v1/books/1",
+      "expected": 200,
+      "actual": 200,
+      "response": {
+        "title": "Solaris",
+        "genre": "scifi",
+        "year": 1961,
+        "isbn": "9780571311571",
+        "id": 1,
+        "author_id": 1,
+        "author": {
+          "name": "Stanislaw Lem",
+          "bio": null,
+          "id": 1
+        },
+        "total_copies": 2,
+        "available_copies": 0
+      }
+    },
+    {
+      "scenario": "author delete conflict",
+      "method": "DELETE",
+      "path": "/api/v1/authors/1",
+      "expected": 409,
+      "actual": 409,
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "path",
+              "author_id"
+            ],
+            "msg": "Author has books",
+            "type": "conflict"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "book delete",
+      "method": "DELETE",
+      "path": "/api/v1/books/1",
+      "expected": 204,
+      "actual": 204,
+      "response": null
+    },
+    {
+      "scenario": "book missing",
+      "method": "GET",
+      "path": "/api/v1/books/1",
+      "expected": 404,
+      "actual": 404,
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "path",
+              "book_id"
+            ],
+            "msg": "Книга не найдена",
+            "type": "not_found"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "author delete",
+      "method": "DELETE",
+      "path": "/api/v1/authors/1",
+      "expected": 204,
+      "actual": 204,
+      "response": null
+    },
+    {
+      "scenario": "author missing",
+      "method": "GET",
+      "path": "/api/v1/authors/1",
+      "expected": 404,
+      "actual": 404,
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "path",
+              "author_id"
+            ],
+            "msg": "Author not found",
+            "type": "not_found"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "invalid pagination",
+      "method": "GET",
+      "path": "/api/v1/books?page=0",
+      "expected": 422,
+      "actual": 422,
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "query",
+              "page"
+            ],
+            "msg": "Input should be greater than or equal to 1",
+            "type": "greater_than_equal"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "OpenAPI",
+      "method": "GET",
+      "path": "/openapi.json",
+      "expected": 200,
+      "actual": 200,
+      "path_count": 6
+    }
+  ]
+}
