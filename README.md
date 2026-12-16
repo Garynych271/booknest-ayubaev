@@ -1,18 +1,19 @@
 # BookNest
 
-Накопительный учебный проект курса «Современные веб-технологии». Frontend недели 8 на React + Vite + TypeScript сохранён. FastAPI backend ЛР7 переведён в ЛР8B на PostgreSQL через SQLAlchemy и Alembic с сохранением прежнего API-контракта; React-клиент пока не подключён к нему. [Схема и запуск БД](db/README.md), [проверки ЛР8B](docs/lab8b/README.md), [практика 11](docs/practices/practice-11.md).
+Накопительный учебный проект курса «Современные веб-технологии». React + Vite + TypeScript сохранён; FastAPI/PostgreSQL backend теперь включает JWT-аутентификацию ЛР9. React подключён к серверным `/auth/*`, но каталог по-прежнему использует Open Library, а учебные формы ЛР6B остаются локальными. [Схема и запуск БД](db/README.md), [проверки ЛР9](docs/lab9/README.md), [практика 12](docs/practices/practice-12.md).
 
 ## Запуск
 
 ```powershell
 cd booknest-web
 npm ci
+$env:VITE_BOOKNEST_API_URL = 'http://127.0.0.1:8000'
 npm run dev
 ```
 
-Vite выведет локальный URL. Для production-проверки: `npm run build`, затем `npm run preview`.
+Сначала запустите backend по [инструкции](backend/README.md), затем Vite. Если Vite выберет другой порт, добавьте его origin в `CORS_ORIGINS` backend и перезапустите сервер. Для production-проверки: `npm run build`, затем `npm run preview`.
 
-Backend запускается отдельно по [инструкции](backend/README.md). Swagger UI доступен на `http://127.0.0.1:8000/docs`; [отчёт ЛР7](docs/lab7/README.md) содержит проверки, OpenAPI и скриншоты. React-клиент пока не подключён к этому API.
+Swagger UI доступен на `http://127.0.0.1:8000/docs`; актуальный [OpenAPI](backend/openapi.json) и доказательства ЛР9 приведены в [отчёте](docs/lab9/README.md).
 
 ## Возможности
 
@@ -23,7 +24,7 @@ Backend запускается отдельно по [инструкции](back
 - Wishlist и локальные учебные записи в `localStorage`, включая миграцию данных ЛР3/ЛР4.
 - Маршруты каталога, деталей, create/edit формы, wishlist, login и 404; поиск, фильтры, сортировка и страница хранятся в query string.
 - Единая форма из восьми полей с клиентской и межполевой Zod-валидацией, prefill и отображением mock-ошибок 422/409/500.
-- Защищённый `/wishlist` с локальной заглушкой входа и возвратом на исходный URL.
+- Настоящие регистрация/вход/выход, защищённые маршруты, роли member/librarian, Bearer и однократный refresh при 401.
 - Форма выдачи `/loan` с Zod/RHF (`onBlur`), межполевой датой, локальными mock 422/409 и переходом к `/loans/:loanId`; защита несохранённых изменений у форм выдачи и книги.
 - Страница «Мои книги» с поиском по названию/автору в `?q=` и воспроизводимой ссылкой; осмысленная 404.
 - Адаптивность 375 / 768 / 1440 px, сохраняемый переключатель светлой/тёмной темы, клавиатурная навигация.
@@ -34,7 +35,7 @@ Backend запускается отдельно по [инструкции](back
 - `booknest-web/src/pages/` содержит тонкие компоненты маршрутов, `features/` — каталог, детали, wishlist и форму.
 - `booknest-web/src/api/` изолирует `fetch`, нормализацию ответов и типизированные ошибки.
 - `booknest-web/src/shared/hooks/` содержит `useFetch<T>` и `useDebounce<T>`; `features/books/useBooks.ts` связывает hooks с API.
-- `booknest-web/src/shared/contexts/` содержит только `ThemeContext` и `AuthContext` с локальной заглушкой читателя.
+- `booknest-web/src/shared/contexts/` содержит `ThemeContext` и `AuthContext` с текущим пользователем backend; токены хранятся в `sessionStorage`.
 - `booknest-web/src/shared/` содержит UI, preferences, URL helpers и Zod-схему формы.
 - `booknest-web/src/types.ts` содержит предметные интерфейсы и union-типы.
 - `booknest-web/src/styles/` сохраняет дизайн-токены, Grid/Flexbox и темы ЛР2–4.
@@ -57,13 +58,13 @@ npm test
 npm run build
 ```
 
-На итоговом коде недели 8: TypeScript и ESLint exit 0, Vitest 32/32, Vite build exit 0. Реальные браузерные проверки и ограничения описаны в отчётах выше. Lighthouse 100/100 относится к исторической ЛР6B; новые страницы недели 8 отдельно им не оценивались.
+На коде ЛР9: TypeScript и ESLint exit 0, Vitest 35/35, Vite build exit 0; Ruff exit 0, pytest на PostgreSQL 32/32. Реальные HTTP, браузерные проверки и ограничения описаны в [отчёте ЛР9](docs/lab9/README.md). Исторический Lighthouse 100/100 ЛР6B не переносится на новые страницы входа/регистрации.
 
 ## Ограничения
 
 - Каталог и обложки зависят от доступности Open Library; аварийные ответы 429/503 и некорректный JSON воспроизводятся контролируемыми моками и явно помечены в отчёте.
 - Доступность означает `ebook_access:public`, а не наличие физического экземпляра BookNest.
 - CRUD-адаптер формы frontend учебный и локальный: он пока не подключён к новому backend, записи сохраняются только для текущего origin.
-- Форма выдачи `/loan` сохраняет данные только в локальном mock adapter; backend ЛР7 не содержит выдач.
-- Локальный AuthContext не выполняет реальную авторизацию; она относится к ЛР9.
+- Форма выдачи `/loan` сохраняет данные только в локальном mock adapter; серверные выдачи и возврат существуют отдельно в API, без полной клиентской интеграции ЛР10.
+- Преподавательский `vuln-lab` не предоставлен; два пункта [security review](docs/security-review.md) (HTTPS развёртывания и rate limiting входа) пока открыты.
 - ЛР1–5 опубликованы отдельными PR. Ветка `lab-6b/router-forms` основана на `lab-6a/hooks` (`63053b8`); push и создание PR для ЛР6B не выполнялись.
