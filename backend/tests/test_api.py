@@ -1,18 +1,35 @@
 import logging
+import os
 
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy import create_engine
+from sqlalchemy.orm import Session
 
+from app.db.session import get_db
 from app.main import app
-from app.repositories.memory import MemoryStore
 
 BASE = "/api/v1"
 
 
 @pytest.fixture
 def client() -> TestClient:
-    app.state.store = MemoryStore()
-    return TestClient(app)
+    engine = create_engine(os.environ["TEST_DATABASE_URL"])
+    with engine.connect() as connection:
+        transaction = connection.begin()
+
+        def override_db():
+            with Session(bind=connection, join_transaction_mode="create_savepoint",
+                         expire_on_commit=False) as session:
+                yield session
+
+        app.dependency_overrides[get_db] = override_db
+        try:
+            yield TestClient(app)
+        finally:
+            app.dependency_overrides.clear()
+            transaction.rollback()
+    engine.dispose()
 
 
 def author(client: TestClient, name: str = "Ada Lovelace") -> dict:
@@ -70,6 +87,7 @@ def test_author_search_sort_and_pagination(client: TestClient) -> None:
     assert client.get(f"{BASE}/authors", params={"page": 0}).status_code == 422
     assert client.get(f"{BASE}/authors", params={"size": 101}).status_code == 422
     assert client.get(f"{BASE}/authors", params={"sort": "invalid"}).status_code == 422
+    assert client.get(f"{BASE}/authors", params={"q": "%"}).json()["total"] == 0
 
 
 def test_author_validation(client: TestClient) -> None:
@@ -109,6 +127,7 @@ def test_book_search_filters_sort_and_pagination(client: TestClient) -> None:
     assert page["total"] == 3 and page["items"][0]["title"] == "Alpha"
     assert client.get(f"{BASE}/books", params={"sort": "bogus"}).status_code == 422
     assert client.get(f"{BASE}/books", params={"genre": "bogus"}).status_code == 422
+    assert client.get(f"{BASE}/books", params={"q": "%"}).json()["total"] == 0
 
 
 def test_duplicate_isbn_and_missing_author(client: TestClient) -> None:

@@ -1,6 +1,6 @@
 # BookNest
 
-Накопительный учебный проект курса «Современные веб-технологии». Frontend недели 8 на React + Vite + TypeScript сохранён; ЛР7 добавляет отдельный backend на FastAPI. ЛР8A добавляет [схему PostgreSQL и SQL-сценарии](db/README.md), пока без подключения backend к базе. [Проверки ЛР8A](docs/lab8a/README.md) и [отчёт практики 10](docs/practices/practice-10.md) содержат реальные результаты.
+Накопительный учебный проект курса «Современные веб-технологии». Frontend недели 8 на React + Vite + TypeScript сохранён. FastAPI backend ЛР7 переведён в ЛР8B на PostgreSQL через SQLAlchemy и Alembic с сохранением прежнего API-контракта; React-клиент пока не подключён к нему. [Схема и запуск БД](db/README.md), [проверки ЛР8B](docs/lab8b/README.md), [практика 11](docs/practices/practice-11.md).
 
 ## Запуск
 

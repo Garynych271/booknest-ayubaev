@@ -1,0 +1,132 @@
+Q08 ORM SQL: SELECT books.id, books.title, books.year, books.available_copies 
+FROM books JOIN genres ON genres.id = books.primary_genre_id 
+WHERE genres.code = 'scifi' AND books.available_copies > 0 ORDER BY books.year DESC, books.id 
+ LIMIT 10
+2026-12-16 20:19:41,424 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-12-16 20:19:41,424 INFO sqlalchemy.engine.Engine [raw sql] {}
+2026-12-16 20:19:41,428 INFO sqlalchemy.engine.Engine select current_schema()
+2026-12-16 20:19:41,428 INFO sqlalchemy.engine.Engine [raw sql] {}
+2026-12-16 20:19:41,429 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-12-16 20:19:41,429 INFO sqlalchemy.engine.Engine [raw sql] {}
+2026-12-16 20:19:41,437 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-12-16 20:19:41,440 INFO sqlalchemy.engine.Engine SELECT books.id, books.title, books.year, books.available_copies 
+FROM books JOIN genres ON genres.id = books.primary_genre_id 
+WHERE genres.code = %(code_1)s::VARCHAR AND books.available_copies > %(available_copies_1)s::INTEGER ORDER BY books.year DESC, books.id 
+ LIMIT %(param_1)s::INTEGER
+2026-12-16 20:19:41,440 INFO sqlalchemy.engine.Engine [generated in 0.00035s] {'code_1': 'scifi', 'available_copies_1': 0, 'param_1': 10}
+Q08 ORM ROWS: 8
+2026-12-16 20:19:41,451 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-12-16 20:19:41,452 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-12-16 20:19:41,454 INFO sqlalchemy.engine.Engine SELECT books.id, books.author_id, books.primary_genre_id, books.title, books.year, books.isbn, books.total_copies, books.available_copies, books.created_at, books.summary 
+FROM books ORDER BY books.id 
+ LIMIT %(param_1)s::INTEGER
+2026-12-16 20:19:41,455 INFO sqlalchemy.engine.Engine [generated in 0.00026s] {'param_1': 5}
+2026-12-16 20:19:41,473 INFO sqlalchemy.engine.Engine SELECT authors.id AS authors_id, authors.name AS authors_name, authors.bio AS authors_bio 
+FROM authors 
+WHERE authors.id = %(pk_1)s::INTEGER
+2026-12-16 20:19:41,473 INFO sqlalchemy.engine.Engine [generated in 0.00020s] {'pk_1': 1}
+2026-12-16 20:19:41,478 INFO sqlalchemy.engine.Engine SELECT genres.id AS genres_id, genres.code AS genres_code, genres.name AS genres_name 
+FROM genres, book_genres 
+WHERE %(param_1)s::INTEGER = book_genres.book_id AND genres.id = book_genres.genre_id
+2026-12-16 20:19:41,479 INFO sqlalchemy.engine.Engine [generated in 0.00025s] {'param_1': 1}
+BOOK 1 Stanislaw Lem ['scifi']
+2026-12-16 20:19:41,483 INFO sqlalchemy.engine.Engine SELECT authors.id AS authors_id, authors.name AS authors_name, authors.bio AS authors_bio 
+FROM authors 
+WHERE authors.id = %(pk_1)s::INTEGER
+2026-12-16 20:19:41,483 INFO sqlalchemy.engine.Engine [cached since 0.01002s ago] {'pk_1': 2}
+2026-12-16 20:19:41,484 INFO sqlalchemy.engine.Engine SELECT genres.id AS genres_id, genres.code AS genres_code, genres.name AS genres_name 
+FROM genres, book_genres 
+WHERE %(param_1)s::INTEGER = book_genres.book_id AND genres.id = book_genres.genre_id
+2026-12-16 20:19:41,485 INFO sqlalchemy.engine.Engine [cached since 0.005833s ago] {'param_1': 2}
+BOOK 2 Ursula K. Le Guin ['history']
+2026-12-16 20:19:41,486 INFO sqlalchemy.engine.Engine SELECT authors.id AS authors_id, authors.name AS authors_name, authors.bio AS authors_bio 
+FROM authors 
+WHERE authors.id = %(pk_1)s::INTEGER
+2026-12-16 20:19:41,486 INFO sqlalchemy.engine.Engine [cached since 0.0135s ago] {'pk_1': 3}
+2026-12-16 20:19:41,488 INFO sqlalchemy.engine.Engine SELECT genres.id AS genres_id, genres.code AS genres_code, genres.name AS genres_name 
+FROM genres, book_genres 
+WHERE %(param_1)s::INTEGER = book_genres.book_id AND genres.id = book_genres.genre_id
+2026-12-16 20:19:41,488 INFO sqlalchemy.engine.Engine [cached since 0.009239s ago] {'param_1': 3}
+BOOK 3 Ada Lovelace ['poetry', 'fantasy']
+2026-12-16 20:19:41,490 INFO sqlalchemy.engine.Engine SELECT authors.id AS authors_id, authors.name AS authors_name, authors.bio AS authors_bio 
+FROM authors 
+WHERE authors.id = %(pk_1)s::INTEGER
+2026-12-16 20:19:41,490 INFO sqlalchemy.engine.Engine [cached since 0.0164s ago] {'pk_1': 4}
+2026-12-16 20:19:41,491 INFO sqlalchemy.engine.Engine SELECT genres.id AS genres_id, genres.code AS genres_code, genres.name AS genres_name 
+FROM genres, book_genres 
+WHERE %(param_1)s::INTEGER = book_genres.book_id AND genres.id = book_genres.genre_id
+2026-12-16 20:19:41,491 INFO sqlalchemy.engine.Engine [cached since 0.01214s ago] {'param_1': 4}
+BOOK 4 Mary Shelley ['cs']
+2026-12-16 20:19:41,492 INFO sqlalchemy.engine.Engine SELECT authors.id AS authors_id, authors.name AS authors_name, authors.bio AS authors_bio 
+FROM authors 
+WHERE authors.id = %(pk_1)s::INTEGER
+2026-12-16 20:19:41,492 INFO sqlalchemy.engine.Engine [cached since 0.01921s ago] {'pk_1': 5}
+2026-12-16 20:19:41,493 INFO sqlalchemy.engine.Engine SELECT genres.id AS genres_id, genres.code AS genres_code, genres.name AS genres_name 
+FROM genres, book_genres 
+WHERE %(param_1)s::INTEGER = book_genres.book_id AND genres.id = book_genres.genre_id
+2026-12-16 20:19:41,493 INFO sqlalchemy.engine.Engine [cached since 0.01473s ago] {'param_1': 5}
+BOOK 5 Donald Knuth ['scifi']
+2026-12-16 20:19:41,494 INFO sqlalchemy.engine.Engine ROLLBACK
+LAZY BOOKS=5 SELECT_COUNT=11
+LAZY SELECT 1: SELECT books.id, books.author_id, books.primary_genre_id, books.title, books.year, books.isbn, books.total_copies, books.available_copies, books.created_at, books.summary 
+FROM books ORDER BY books.id 
+ LIMIT %(param_1)s::INTEGER
+LAZY SELECT 2: SELECT authors.id AS authors_id, authors.name AS authors_name, authors.bio AS authors_bio 
+FROM authors 
+WHERE authors.id = %(pk_1)s::INTEGER
+LAZY SELECT 3: SELECT genres.id AS genres_id, genres.code AS genres_code, genres.name AS genres_name 
+FROM genres, book_genres 
+WHERE %(param_1)s::INTEGER = book_genres.book_id AND genres.id = book_genres.genre_id
+LAZY SELECT 4: SELECT authors.id AS authors_id, authors.name AS authors_name, authors.bio AS authors_bio 
+FROM authors 
+WHERE authors.id = %(pk_1)s::INTEGER
+LAZY SELECT 5: SELECT genres.id AS genres_id, genres.code AS genres_code, genres.name AS genres_name 
+FROM genres, book_genres 
+WHERE %(param_1)s::INTEGER = book_genres.book_id AND genres.id = book_genres.genre_id
+LAZY SELECT 6: SELECT authors.id AS authors_id, authors.name AS authors_name, authors.bio AS authors_bio 
+FROM authors 
+WHERE authors.id = %(pk_1)s::INTEGER
+LAZY SELECT 7: SELECT genres.id AS genres_id, genres.code AS genres_code, genres.name AS genres_name 
+FROM genres, book_genres 
+WHERE %(param_1)s::INTEGER = book_genres.book_id AND genres.id = book_genres.genre_id
+LAZY SELECT 8: SELECT authors.id AS authors_id, authors.name AS authors_name, authors.bio AS authors_bio 
+FROM authors 
+WHERE authors.id = %(pk_1)s::INTEGER
+LAZY SELECT 9: SELECT genres.id AS genres_id, genres.code AS genres_code, genres.name AS genres_name 
+FROM genres, book_genres 
+WHERE %(param_1)s::INTEGER = book_genres.book_id AND genres.id = book_genres.genre_id
+LAZY SELECT 10: SELECT authors.id AS authors_id, authors.name AS authors_name, authors.bio AS authors_bio 
+FROM authors 
+WHERE authors.id = %(pk_1)s::INTEGER
+LAZY SELECT 11: SELECT genres.id AS genres_id, genres.code AS genres_code, genres.name AS genres_name 
+FROM genres, book_genres 
+WHERE %(param_1)s::INTEGER = book_genres.book_id AND genres.id = book_genres.genre_id
+2026-12-16 20:19:41,495 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-12-16 20:19:41,499 INFO sqlalchemy.engine.Engine SELECT books.id, books.author_id, books.primary_genre_id, books.title, books.year, books.isbn, books.total_copies, books.available_copies, books.created_at, books.summary 
+FROM books ORDER BY books.id 
+ LIMIT %(param_1)s::INTEGER
+2026-12-16 20:19:41,499 INFO sqlalchemy.engine.Engine [generated in 0.00019s] {'param_1': 5}
+2026-12-16 20:19:41,502 INFO sqlalchemy.engine.Engine SELECT books_1.id AS books_1_id, genres.id AS genres_id, genres.code AS genres_code, genres.name AS genres_name 
+FROM books AS books_1 JOIN book_genres AS book_genres_1 ON books_1.id = book_genres_1.book_id JOIN genres ON genres.id = book_genres_1.genre_id 
+WHERE books_1.id IN (%(primary_keys_1)s::INTEGER, %(primary_keys_2)s::INTEGER, %(primary_keys_3)s::INTEGER, %(primary_keys_4)s::INTEGER, %(primary_keys_5)s::INTEGER)
+2026-12-16 20:19:41,502 INFO sqlalchemy.engine.Engine [generated in 0.00021s] {'primary_keys_1': 1, 'primary_keys_2': 2, 'primary_keys_3': 3, 'primary_keys_4': 4, 'primary_keys_5': 5}
+2026-12-16 20:19:41,505 INFO sqlalchemy.engine.Engine SELECT authors.id AS authors_id, authors.name AS authors_name, authors.bio AS authors_bio 
+FROM authors 
+WHERE authors.id IN (%(primary_keys_1)s::INTEGER, %(primary_keys_2)s::INTEGER, %(primary_keys_3)s::INTEGER, %(primary_keys_4)s::INTEGER, %(primary_keys_5)s::INTEGER)
+2026-12-16 20:19:41,505 INFO sqlalchemy.engine.Engine [generated in 0.00035s] {'primary_keys_1': 1, 'primary_keys_2': 2, 'primary_keys_3': 3, 'primary_keys_4': 4, 'primary_keys_5': 5}
+BOOK 1 Stanislaw Lem ['scifi']
+BOOK 2 Ursula K. Le Guin ['history']
+BOOK 3 Ada Lovelace ['poetry', 'fantasy']
+BOOK 4 Mary Shelley ['cs']
+BOOK 5 Donald Knuth ['scifi']
+2026-12-16 20:19:41,506 INFO sqlalchemy.engine.Engine ROLLBACK
+SELECTINLOAD BOOKS=5 SELECT_COUNT=3
+SELECTINLOAD SELECT 1: SELECT books.id, books.author_id, books.primary_genre_id, books.title, books.year, books.isbn, books.total_copies, books.available_copies, books.created_at, books.summary 
+FROM books ORDER BY books.id 
+ LIMIT %(param_1)s::INTEGER
+SELECTINLOAD SELECT 2: SELECT books_1.id AS books_1_id, genres.id AS genres_id, genres.code AS genres_code, genres.name AS genres_name 
+FROM books AS books_1 JOIN book_genres AS book_genres_1 ON books_1.id = book_genres_1.book_id JOIN genres ON genres.id = book_genres_1.genre_id 
+WHERE books_1.id IN (%(primary_keys_1)s::INTEGER, %(primary_keys_2)s::INTEGER, %(primary_keys_3)s::INTEGER, %(primary_keys_4)s::INTEGER, %(primary_keys_5)s::INTEGER)
+SELECTINLOAD SELECT 3: SELECT authors.id AS authors_id, authors.name AS authors_name, authors.bio AS authors_bio 
+FROM authors 
+WHERE authors.id IN (%(primary_keys_1)s::INTEGER, %(primary_keys_2)s::INTEGER, %(primary_keys_3)s::INTEGER, %(primary_keys_4)s::INTEGER, %(primary_keys_5)s::INTEGER)

@@ -1,0 +1,4 @@
+Comparison: committed Lab 7 backend/openapi.json versus GET http://127.0.0.1:8011/openapi.json
+Fields compared for every original operation: parameters, requestBody, responses.
+old_paths 6 new_paths 7 contract_differences []
+New path: /api/v1/loans

@@ -1,0 +1,1678 @@
+{
+  "measured_at_utc": "2026-12-16T15:24:03.441976+00:00",
+  "base_url": "http://127.0.0.1:8011",
+  "book_id": 31,
+  "records": [
+    {
+      "scenario": "health",
+      "method": "GET",
+      "path": "/health",
+      "expected": 200,
+      "actual": 200,
+      "response": {
+        "status": "ok"
+      }
+    },
+    {
+      "scenario": "seeded catalog",
+      "method": "GET",
+      "path": "/api/v1/books?size=2",
+      "expected": 200,
+      "actual": 200,
+      "response": {
+        "items": [
+          {
+            "title": "BookNest study book 01",
+            "genre": "scifi",
+            "year": 1991,
+            "isbn": "9780000000001",
+            "id": 1,
+            "author_id": 1,
+            "author": {
+              "name": "Stanislaw Lem",
+              "bio": "Science-fiction author",
+              "id": 1
+            },
+            "total_copies": 3,
+            "available_copies": 3
+          },
+          {
+            "title": "BookNest study book 02",
+            "genre": "history",
+            "year": 1992,
+            "isbn": "9780000000002",
+            "id": 2,
+            "author_id": 2,
+            "author": {
+              "name": "Ursula K. Le Guin",
+              "bio": "Fiction writer",
+              "id": 2
+            },
+            "total_copies": 3,
+            "available_copies": 3
+          }
+        ],
+        "total": 30,
+        "page": 1,
+        "size": 2
+      }
+    },
+    {
+      "scenario": "filtered catalog",
+      "method": "GET",
+      "path": "/api/v1/books?genre=scifi&sort=-year",
+      "expected": 200,
+      "actual": 200,
+      "response": {
+        "items": [
+          {
+            "title": "BookNest study book 29",
+            "genre": "scifi",
+            "year": 2019,
+            "isbn": "9780000000029",
+            "id": 29,
+            "author_id": 4,
+            "author": {
+              "name": "Mary Shelley",
+              "bio": "Novelist",
+              "id": 4
+            },
+            "total_copies": 3,
+            "available_copies": 3
+          },
+          {
+            "title": "BookNest study book 25",
+            "genre": "scifi",
+            "year": 2015,
+            "isbn": "9780000000025",
+            "id": 25,
+            "author_id": 5,
+            "author": {
+              "name": "Donald Knuth",
+              "bio": "Computer scientist",
+              "id": 5
+            },
+            "total_copies": 3,
+            "available_copies": 3
+          },
+          {
+            "title": "BookNest study book 21",
+            "genre": "scifi",
+            "year": 2011,
+            "isbn": "9780000000021",
+            "id": 21,
+            "author_id": 1,
+            "author": {
+              "name": "Stanislaw Lem",
+              "bio": "Science-fiction author",
+              "id": 1
+            },
+            "total_copies": 3,
+            "available_copies": 3
+          },
+          {
+            "title": "BookNest study book 17",
+            "genre": "scifi",
+            "year": 2007,
+            "isbn": "9780000000017",
+            "id": 17,
+            "author_id": 2,
+            "author": {
+              "name": "Ursula K. Le Guin",
+              "bio": "Fiction writer",
+              "id": 2
+            },
+            "total_copies": 3,
+            "available_copies": 2
+          },
+          {
+            "title": "BookNest study book 13",
+            "genre": "scifi",
+            "year": 2003,
+            "isbn": "9780000000013",
+            "id": 13,
+            "author_id": 3,
+            "author": {
+              "name": "Ada Lovelace",
+              "bio": "Mathematician",
+              "id": 3
+            },
+            "total_copies": 3,
+            "available_copies": 2
+          },
+          {
+            "title": "BookNest study book 09",
+            "genre": "scifi",
+            "year": 1999,
+            "isbn": "9780000000009",
+            "id": 9,
+            "author_id": 4,
+            "author": {
+              "name": "Mary Shelley",
+              "bio": "Novelist",
+              "id": 4
+            },
+            "total_copies": 3,
+            "available_copies": 2
+          },
+          {
+            "title": "BookNest study book 05",
+            "genre": "scifi",
+            "year": 1995,
+            "isbn": "9780000000005",
+            "id": 5,
+            "author_id": 5,
+            "author": {
+              "name": "Donald Knuth",
+              "bio": "Computer scientist",
+              "id": 5
+            },
+            "total_copies": 3,
+            "available_copies": 3
+          },
+          {
+            "title": "BookNest study book 01",
+            "genre": "scifi",
+            "year": 1991,
+            "isbn": "9780000000001",
+            "id": 1,
+            "author_id": 1,
+            "author": {
+              "name": "Stanislaw Lem",
+              "bio": "Science-fiction author",
+              "id": 1
+            },
+            "total_copies": 3,
+            "available_copies": 3
+          }
+        ],
+        "total": 8,
+        "page": 1,
+        "size": 20
+      }
+    },
+    {
+      "scenario": "create author",
+      "method": "POST",
+      "path": "/api/v1/authors",
+      "expected": 201,
+      "actual": 201,
+      "response": {
+        "name": "Live Author 41999dd16c",
+        "bio": null,
+        "id": 6
+      }
+    },
+    {
+      "scenario": "create book",
+      "method": "POST",
+      "path": "/api/v1/books",
+      "expected": 201,
+      "actual": 201,
+      "response": {
+        "title": "Live Book 41999dd16c",
+        "genre": "scifi",
+        "year": 2021,
+        "isbn": "8750857927002",
+        "id": 31,
+        "author_id": 6,
+        "author": {
+          "name": "Live Author 41999dd16c",
+          "bio": null,
+          "id": 6
+        },
+        "total_copies": 1,
+        "available_copies": 1
+      }
+    },
+    {
+      "scenario": "duplicate ISBN",
+      "method": "POST",
+      "path": "/api/v1/books",
+      "expected": 409,
+      "actual": 409,
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "body",
+              "isbn"
+            ],
+            "msg": "ISBN уже существует",
+            "type": "conflict"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "author books",
+      "method": "GET",
+      "path": "/api/v1/authors/6/books",
+      "expected": 200,
+      "actual": 200,
+      "response": {
+        "items": [
+          {
+            "title": "Live Book 41999dd16c",
+            "genre": "scifi",
+            "year": 2021,
+            "isbn": "8750857927002",
+            "id": 31,
+            "author_id": 6,
+            "author": {
+              "name": "Live Author 41999dd16c",
+              "bio": null,
+              "id": 6
+            },
+            "total_copies": 1,
+            "available_copies": 1
+          }
+        ],
+        "total": 1,
+        "page": 1,
+        "size": 20
+      }
+    },
+    {
+      "scenario": "patch book",
+      "method": "PATCH",
+      "path": "/api/v1/books/31",
+      "expected": 200,
+      "actual": 200,
+      "response": {
+        "title": "Live Book Revised 41999dd16c",
+        "genre": "scifi",
+        "year": 2021,
+        "isbn": "8750857927002",
+        "id": 31,
+        "author_id": 6,
+        "author": {
+          "name": "Live Author 41999dd16c",
+          "bio": null,
+          "id": 6
+        },
+        "total_copies": 1,
+        "available_copies": 1
+      }
+    },
+    {
+      "scenario": "invalid pagination",
+      "method": "GET",
+      "path": "/api/v1/books?page=0",
+      "expected": 422,
+      "actual": 422,
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "query",
+              "page"
+            ],
+            "msg": "Input should be greater than or equal to 1",
+            "type": "greater_than_equal"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "missing book",
+      "method": "GET",
+      "path": "/api/v1/books/999999",
+      "expected": 404,
+      "actual": 404,
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "path",
+              "book_id"
+            ],
+            "msg": "Книга не найдена",
+            "type": "not_found"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "issue book",
+      "method": "POST",
+      "path": "/api/v1/loans",
+      "expected": 201,
+      "actual": 201,
+      "response": {
+        "book_id": 31,
+        "user_id": 1,
+        "due_at": "2026-12-30T15:24:03.276336Z",
+        "id": 21,
+        "issued_at": "2026-12-16T15:24:03.281990Z",
+        "returned_at": null
+      }
+    },
+    {
+      "scenario": "last copy conflict",
+      "method": "POST",
+      "path": "/api/v1/loans",
+      "expected": 409,
+      "actual": 409,
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "body",
+              "book_id"
+            ],
+            "msg": "Нет доступных экземпляров",
+            "type": "conflict"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "post-issue availability",
+      "method": "GET",
+      "path": "/api/v1/books/31",
+      "expected": 200,
+      "actual": 200,
+      "response": {
+        "title": "Live Book Revised 41999dd16c",
+        "genre": "scifi",
+        "year": 2021,
+        "isbn": "8750857927002",
+        "id": 31,
+        "author_id": 6,
+        "author": {
+          "name": "Live Author 41999dd16c",
+          "bio": null,
+          "id": 6
+        },
+        "total_copies": 1,
+        "available_copies": 0
+      }
+    },
+    {
+      "scenario": "delete loaned book conflict",
+      "method": "DELETE",
+      "path": "/api/v1/books/31",
+      "expected": 409,
+      "actual": 409,
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "path",
+              "book_id"
+            ],
+            "msg": "Книга имеет выдачи",
+            "type": "conflict"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "author delete conflict",
+      "method": "DELETE",
+      "path": "/api/v1/authors/6",
+      "expected": 409,
+      "actual": 409,
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "path",
+              "author_id"
+            ],
+            "msg": "Author has books",
+            "type": "conflict"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "openapi",
+      "method": "GET",
+      "path": "/openapi.json",
+      "expected": 200,
+      "actual": 200,
+      "response": {
+        "openapi": "3.1.0",
+        "info": {
+          "title": "BookNest API",
+          "description": "Учебный REST API книг, авторов и выдач на PostgreSQL.",
+          "version": "0.1.0"
+        },
+        "paths": {
+          "/api/v1/authors": {
+            "get": {
+              "tags": [
+                "authors"
+              ],
+              "summary": "List authors",
+              "operationId": "list_authors_api_v1_authors_get",
+              "parameters": [
+                {
+                  "name": "q",
+                  "in": "query",
+                  "required": false,
+                  "schema": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "title": "Q"
+                  }
+                },
+                {
+                  "name": "sort",
+                  "in": "query",
+                  "required": false,
+                  "schema": {
+                    "type": "string",
+                    "pattern": "^-?(name|id)(,-?(name|id))?$",
+                    "default": "name",
+                    "title": "Sort"
+                  }
+                },
+                {
+                  "name": "page",
+                  "in": "query",
+                  "required": false,
+                  "schema": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "default": 1,
+                    "title": "Page"
+                  }
+                },
+                {
+                  "name": "size",
+                  "in": "query",
+                  "required": false,
+                  "schema": {
+                    "type": "integer",
+                    "maximum": 100,
+                    "minimum": 1,
+                    "default": 20,
+                    "title": "Size"
+                  }
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Successful Response",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/Page_AuthorRead_"
+                      }
+                    }
+                  }
+                },
+                "422": {
+                  "description": "Validation Error",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/HTTPValidationError"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "post": {
+              "tags": [
+                "authors"
+              ],
+              "summary": "Create author",
+              "operationId": "create_author_api_v1_authors_post",
+              "requestBody": {
+                "required": true,
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/AuthorCreate"
+                    }
+                  }
+                }
+              },
+              "responses": {
+                "201": {
+                  "description": "Successful Response",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/AuthorRead"
+                      }
+                    }
+                  }
+                },
+                "422": {
+                  "description": "Validation Error",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/HTTPValidationError"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/api/v1/authors/{author_id}": {
+            "get": {
+              "tags": [
+                "authors"
+              ],
+              "summary": "Get author",
+              "operationId": "get_author_api_v1_authors__author_id__get",
+              "parameters": [
+                {
+                  "name": "author_id",
+                  "in": "path",
+                  "required": true,
+                  "schema": {
+                    "type": "integer",
+                    "title": "Author Id"
+                  }
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Successful Response",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/AuthorRead"
+                      }
+                    }
+                  }
+                },
+                "404": {
+                  "description": "Author not found"
+                },
+                "422": {
+                  "description": "Validation Error",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/HTTPValidationError"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "patch": {
+              "tags": [
+                "authors"
+              ],
+              "summary": "Update author",
+              "operationId": "update_author_api_v1_authors__author_id__patch",
+              "parameters": [
+                {
+                  "name": "author_id",
+                  "in": "path",
+                  "required": true,
+                  "schema": {
+                    "type": "integer",
+                    "title": "Author Id"
+                  }
+                }
+              ],
+              "requestBody": {
+                "required": true,
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/AuthorUpdate"
+                    }
+                  }
+                }
+              },
+              "responses": {
+                "200": {
+                  "description": "Successful Response",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/AuthorRead"
+                      }
+                    }
+                  }
+                },
+                "404": {
+                  "description": "Author not found"
+                },
+                "422": {
+                  "description": "Validation Error",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/HTTPValidationError"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "delete": {
+              "tags": [
+                "authors"
+              ],
+              "summary": "Delete author",
+              "operationId": "delete_author_api_v1_authors__author_id__delete",
+              "parameters": [
+                {
+                  "name": "author_id",
+                  "in": "path",
+                  "required": true,
+                  "schema": {
+                    "type": "integer",
+                    "title": "Author Id"
+                  }
+                }
+              ],
+              "responses": {
+                "204": {
+                  "description": "Successful Response"
+                },
+                "404": {
+                  "description": "Author not found"
+                },
+                "409": {
+                  "description": "Author has books"
+                },
+                "422": {
+                  "description": "Validation Error",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/HTTPValidationError"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/api/v1/authors/{author_id}/books": {
+            "get": {
+              "tags": [
+                "authors"
+              ],
+              "summary": "List author's books",
+              "operationId": "list_author_books_api_v1_authors__author_id__books_get",
+              "parameters": [
+                {
+                  "name": "author_id",
+                  "in": "path",
+                  "required": true,
+                  "schema": {
+                    "type": "integer",
+                    "title": "Author Id"
+                  }
+                },
+                {
+                  "name": "page",
+                  "in": "query",
+                  "required": false,
+                  "schema": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "default": 1,
+                    "title": "Page"
+                  }
+                },
+                {
+                  "name": "size",
+                  "in": "query",
+                  "required": false,
+                  "schema": {
+                    "type": "integer",
+                    "maximum": 100,
+                    "minimum": 1,
+                    "default": 20,
+                    "title": "Size"
+                  }
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Successful Response",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/Page_BookRead_"
+                      }
+                    }
+                  }
+                },
+                "404": {
+                  "description": "Author not found"
+                },
+                "422": {
+                  "description": "Validation Error",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/HTTPValidationError"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/api/v1/books": {
+            "get": {
+              "tags": [
+                "books"
+              ],
+              "summary": "Список книг",
+              "operationId": "list_books_api_v1_books_get",
+              "parameters": [
+                {
+                  "name": "q",
+                  "in": "query",
+                  "required": false,
+                  "schema": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "title": "Q"
+                  }
+                },
+                {
+                  "name": "genre",
+                  "in": "query",
+                  "required": false,
+                  "schema": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "scifi",
+                          "history",
+                          "poetry",
+                          "cs"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "title": "Genre"
+                  }
+                },
+                {
+                  "name": "available_only",
+                  "in": "query",
+                  "required": false,
+                  "schema": {
+                    "type": "boolean",
+                    "default": false,
+                    "title": "Available Only"
+                  }
+                },
+                {
+                  "name": "sort",
+                  "in": "query",
+                  "required": false,
+                  "schema": {
+                    "type": "string",
+                    "pattern": "^-?(title|year|isbn|id)(,-?(title|year|isbn|id))?$",
+                    "default": "title",
+                    "title": "Sort"
+                  }
+                },
+                {
+                  "name": "page",
+                  "in": "query",
+                  "required": false,
+                  "schema": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "default": 1,
+                    "title": "Page"
+                  }
+                },
+                {
+                  "name": "size",
+                  "in": "query",
+                  "required": false,
+                  "schema": {
+                    "type": "integer",
+                    "maximum": 100,
+                    "minimum": 1,
+                    "default": 20,
+                    "title": "Size"
+                  }
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Successful Response",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/Page_BookRead_"
+                      }
+                    }
+                  }
+                },
+                "422": {
+                  "description": "Validation Error",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/HTTPValidationError"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "post": {
+              "tags": [
+                "books"
+              ],
+              "summary": "Создать книгу",
+              "operationId": "create_book_api_v1_books_post",
+              "requestBody": {
+                "required": true,
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/BookCreate"
+                    }
+                  }
+                }
+              },
+              "responses": {
+                "201": {
+                  "description": "Successful Response",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/BookRead"
+                      }
+                    }
+                  }
+                },
+                "404": {
+                  "description": "Автор не найден"
+                },
+                "409": {
+                  "description": "ISBN уже существует"
+                },
+                "422": {
+                  "description": "Validation Error",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/HTTPValidationError"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/api/v1/books/{book_id}": {
+            "get": {
+              "tags": [
+                "books"
+              ],
+              "summary": "Детали книги",
+              "operationId": "get_book_api_v1_books__book_id__get",
+              "parameters": [
+                {
+                  "name": "book_id",
+                  "in": "path",
+                  "required": true,
+                  "schema": {
+                    "type": "integer",
+                    "title": "Book Id"
+                  }
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Successful Response",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/BookRead"
+                      }
+                    }
+                  }
+                },
+                "404": {
+                  "description": "Книга не найдена"
+                },
+                "422": {
+                  "description": "Validation Error",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/HTTPValidationError"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "patch": {
+              "tags": [
+                "books"
+              ],
+              "summary": "Изменить книгу",
+              "operationId": "update_book_api_v1_books__book_id__patch",
+              "parameters": [
+                {
+                  "name": "book_id",
+                  "in": "path",
+                  "required": true,
+                  "schema": {
+                    "type": "integer",
+                    "title": "Book Id"
+                  }
+                }
+              ],
+              "requestBody": {
+                "required": true,
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/BookUpdate"
+                    }
+                  }
+                }
+              },
+              "responses": {
+                "200": {
+                  "description": "Successful Response",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/BookRead"
+                      }
+                    }
+                  }
+                },
+                "404": {
+                  "description": "Книга или автор не найдены"
+                },
+                "409": {
+                  "description": "ISBN уже существует"
+                },
+                "422": {
+                  "description": "Validation Error",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/HTTPValidationError"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "delete": {
+              "tags": [
+                "books"
+              ],
+              "summary": "Удалить книгу",
+              "operationId": "delete_book_api_v1_books__book_id__delete",
+              "parameters": [
+                {
+                  "name": "book_id",
+                  "in": "path",
+                  "required": true,
+                  "schema": {
+                    "type": "integer",
+                    "title": "Book Id"
+                  }
+                }
+              ],
+              "responses": {
+                "204": {
+                  "description": "Successful Response"
+                },
+                "404": {
+                  "description": "Книга не найдена"
+                },
+                "422": {
+                  "description": "Validation Error",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/HTTPValidationError"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/api/v1/loans": {
+            "post": {
+              "tags": [
+                "loans"
+              ],
+              "summary": "Выдать книгу",
+              "operationId": "issue_loan_api_v1_loans_post",
+              "requestBody": {
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/LoanCreate"
+                    }
+                  }
+                },
+                "required": true
+              },
+              "responses": {
+                "201": {
+                  "description": "Successful Response",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/LoanRead"
+                      }
+                    }
+                  }
+                },
+                "404": {
+                  "description": "Книга или читатель не найдены"
+                },
+                "409": {
+                  "description": "Нет свободных экземпляров"
+                },
+                "422": {
+                  "description": "Validation Error",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/HTTPValidationError"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/health": {
+            "get": {
+              "tags": [
+                "health"
+              ],
+              "summary": "Health",
+              "description": "Return the process health without relying on external services.",
+              "operationId": "health_health_get",
+              "responses": {
+                "200": {
+                  "description": "Successful Response",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "additionalProperties": {
+                          "type": "string"
+                        },
+                        "type": "object",
+                        "title": "Response Health Health Get"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "components": {
+          "schemas": {
+            "AuthorCreate": {
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "maxLength": 120,
+                  "minLength": 1,
+                  "title": "Name",
+                  "examples": [
+                    "Станислав Лем"
+                  ]
+                },
+                "bio": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 1000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Bio"
+                }
+              },
+              "type": "object",
+              "required": [
+                "name"
+              ],
+              "title": "AuthorCreate"
+            },
+            "AuthorRead": {
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "maxLength": 120,
+                  "minLength": 1,
+                  "title": "Name",
+                  "examples": [
+                    "Станислав Лем"
+                  ]
+                },
+                "bio": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 1000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Bio"
+                },
+                "id": {
+                  "type": "integer",
+                  "title": "Id"
+                }
+              },
+              "type": "object",
+              "required": [
+                "name",
+                "id"
+              ],
+              "title": "AuthorRead"
+            },
+            "AuthorUpdate": {
+              "properties": {
+                "name": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 120,
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Name"
+                },
+                "bio": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 1000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Bio"
+                }
+              },
+              "type": "object",
+              "title": "AuthorUpdate"
+            },
+            "BookCreate": {
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "title": "Title",
+                  "examples": [
+                    "Солярис"
+                  ]
+                },
+                "genre": {
+                  "type": "string",
+                  "enum": [
+                    "scifi",
+                    "history",
+                    "poetry",
+                    "cs"
+                  ],
+                  "title": "Genre"
+                },
+                "year": {
+                  "type": "integer",
+                  "maximum": 2100.0,
+                  "minimum": 1450.0,
+                  "title": "Year"
+                },
+                "isbn": {
+                  "type": "string",
+                  "pattern": "^\\d{13}$",
+                  "title": "Isbn",
+                  "examples": [
+                    "9780571311571"
+                  ]
+                },
+                "author_id": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0.0,
+                  "title": "Author Id"
+                },
+                "total_copies": {
+                  "type": "integer",
+                  "maximum": 100.0,
+                  "minimum": 1.0,
+                  "title": "Total Copies",
+                  "default": 1
+                },
+                "available_copies": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "maximum": 100.0,
+                      "minimum": 0.0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Available Copies"
+                }
+              },
+              "type": "object",
+              "required": [
+                "title",
+                "genre",
+                "year",
+                "isbn",
+                "author_id"
+              ],
+              "title": "BookCreate"
+            },
+            "BookRead": {
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "title": "Title",
+                  "examples": [
+                    "Солярис"
+                  ]
+                },
+                "genre": {
+                  "type": "string",
+                  "enum": [
+                    "scifi",
+                    "history",
+                    "poetry",
+                    "cs"
+                  ],
+                  "title": "Genre"
+                },
+                "year": {
+                  "type": "integer",
+                  "maximum": 2100.0,
+                  "minimum": 1450.0,
+                  "title": "Year"
+                },
+                "isbn": {
+                  "type": "string",
+                  "pattern": "^\\d{13}$",
+                  "title": "Isbn",
+                  "examples": [
+                    "9780571311571"
+                  ]
+                },
+                "id": {
+                  "type": "integer",
+                  "title": "Id"
+                },
+                "author_id": {
+                  "type": "integer",
+                  "title": "Author Id"
+                },
+                "author": {
+                  "$ref": "#/components/schemas/AuthorRead"
+                },
+                "total_copies": {
+                  "type": "integer",
+                  "title": "Total Copies"
+                },
+                "available_copies": {
+                  "type": "integer",
+                  "title": "Available Copies"
+                }
+              },
+              "type": "object",
+              "required": [
+                "title",
+                "genre",
+                "year",
+                "isbn",
+                "id",
+                "author_id",
+                "author",
+                "total_copies",
+                "available_copies"
+              ],
+              "title": "BookRead"
+            },
+            "BookUpdate": {
+              "properties": {
+                "title": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 200,
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Title"
+                },
+                "genre": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "scifi",
+                        "history",
+                        "poetry",
+                        "cs"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Genre"
+                },
+                "year": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "maximum": 2100.0,
+                      "minimum": 1450.0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Year"
+                },
+                "isbn": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^\\d{13}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Isbn"
+                },
+                "author_id": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "exclusiveMinimum": 0.0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Author Id"
+                },
+                "total_copies": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "maximum": 100.0,
+                      "minimum": 1.0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Total Copies"
+                },
+                "available_copies": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "maximum": 100.0,
+                      "minimum": 0.0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Available Copies"
+                }
+              },
+              "type": "object",
+              "title": "BookUpdate"
+            },
+            "HTTPValidationError": {
+              "properties": {
+                "detail": {
+                  "items": {
+                    "$ref": "#/components/schemas/ValidationError"
+                  },
+                  "type": "array",
+                  "title": "Detail"
+                }
+              },
+              "type": "object",
+              "title": "HTTPValidationError"
+            },
+            "LoanCreate": {
+              "properties": {
+                "book_id": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0.0,
+                  "title": "Book Id"
+                },
+                "user_id": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0.0,
+                  "title": "User Id"
+                },
+                "due_at": {
+                  "type": "string",
+                  "format": "date-time",
+                  "title": "Due At"
+                }
+              },
+              "type": "object",
+              "required": [
+                "book_id",
+                "user_id",
+                "due_at"
+              ],
+              "title": "LoanCreate"
+            },
+            "LoanRead": {
+              "properties": {
+                "book_id": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0.0,
+                  "title": "Book Id"
+                },
+                "user_id": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0.0,
+                  "title": "User Id"
+                },
+                "due_at": {
+                  "type": "string",
+                  "format": "date-time",
+                  "title": "Due At"
+                },
+                "id": {
+                  "type": "integer",
+                  "title": "Id"
+                },
+                "issued_at": {
+                  "type": "string",
+                  "format": "date-time",
+                  "title": "Issued At"
+                },
+                "returned_at": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Returned At"
+                }
+              },
+              "type": "object",
+              "required": [
+                "book_id",
+                "user_id",
+                "due_at",
+                "id",
+                "issued_at",
+                "returned_at"
+              ],
+              "title": "LoanRead"
+            },
+            "Page_AuthorRead_": {
+              "properties": {
+                "items": {
+                  "items": {
+                    "$ref": "#/components/schemas/AuthorRead"
+                  },
+                  "type": "array",
+                  "title": "Items"
+                },
+                "total": {
+                  "type": "integer",
+                  "minimum": 0.0,
+                  "title": "Total"
+                },
+                "page": {
+                  "type": "integer",
+                  "minimum": 1.0,
+                  "title": "Page"
+                },
+                "size": {
+                  "type": "integer",
+                  "maximum": 100.0,
+                  "minimum": 1.0,
+                  "title": "Size"
+                }
+              },
+              "type": "object",
+              "required": [
+                "items",
+                "total",
+                "page",
+                "size"
+              ],
+              "title": "Page[AuthorRead]"
+            },
+            "Page_BookRead_": {
+              "properties": {
+                "items": {
+                  "items": {
+                    "$ref": "#/components/schemas/BookRead"
+                  },
+                  "type": "array",
+                  "title": "Items"
+                },
+                "total": {
+                  "type": "integer",
+                  "minimum": 0.0,
+                  "title": "Total"
+                },
+                "page": {
+                  "type": "integer",
+                  "minimum": 1.0,
+                  "title": "Page"
+                },
+                "size": {
+                  "type": "integer",
+                  "maximum": 100.0,
+                  "minimum": 1.0,
+                  "title": "Size"
+                }
+              },
+              "type": "object",
+              "required": [
+                "items",
+                "total",
+                "page",
+                "size"
+              ],
+              "title": "Page[BookRead]"
+            },
+            "ValidationError": {
+              "properties": {
+                "loc": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "integer"
+                      }
+                    ]
+                  },
+                  "type": "array",
+                  "title": "Location"
+                },
+                "msg": {
+                  "type": "string",
+                  "title": "Message"
+                },
+                "type": {
+                  "type": "string",
+                  "title": "Error Type"
+                }
+              },
+              "type": "object",
+              "required": [
+                "loc",
+                "msg",
+                "type"
+              ],
+              "title": "ValidationError"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

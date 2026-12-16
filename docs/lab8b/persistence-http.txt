@@ -1,0 +1,7 @@
+HTTP/1.1 200 OK
+date: Wed, 16 Dec 2026 15:24:47 GMT
+server: uvicorn
+content-length: 212
+content-type: application/json
+
+{"title":"Live Book Revised 41999dd16c","genre":"scifi","year":2021,"isbn":"8750857927002","id":31,"author_id":6,"author":{"name":"Live Author 41999dd16c","bio":null,"id":6},"total_copies":1,"available_copies":0}
