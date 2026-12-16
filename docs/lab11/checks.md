@@ -5,6 +5,7 @@
 | `docker --version` | Docker CLI 27.4.0 |
 | `docker compose version` | v2.31.0-desktop.2 |
 | `docker info --format '{{.ServerVersion}}'` | Ошибка: `open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified` |
+| Повторная проверка Docker | Без повышения прав: `Access is denied`; с повышением прав запрос завис и был остановлен. `com.docker.service` имеет статус `Stopped`. Engine по-прежнему недоступен. |
 | `docker compose config --quiet` | exit 0 с временными **фиктивными значениями только для проверки синтаксиса** в окружении процесса |
 | `docker compose -f docker-compose.yml -f docs/lab11/cases/NN-*.yml config --quiet` | exit 0 для каждого из 5 вариантов |
 | Разбор `.github/workflows/checks.yml` через установленный `js-yaml` | Обнаружены jobs `backend`, `frontend` и триггер `pull_request` |
