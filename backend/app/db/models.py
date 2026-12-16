@@ -136,10 +136,13 @@ class User(Base):
             "email ~* '^[^[:space:]@]+@[^[:space:]@]+\\.[^[:space:]@]+$'",
             name="users_email_format_ck",
         ),
+        CheckConstraint("role IN ('member', 'librarian')", name="users_role_ck"),
     )
 
     id: Mapped[int] = mapped_column(Integer, Identity(always=True), primary_key=True)
     email: Mapped[str] = mapped_column(Text, nullable=False)
+    password_hash: Mapped[str | None] = mapped_column(Text)
+    role: Mapped[str] = mapped_column(Text, nullable=False, server_default=text("'member'"))
     is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("true"))
     profile: Mapped["Profile | None"] = relationship(
         back_populates="user", uselist=False, passive_deletes=True
