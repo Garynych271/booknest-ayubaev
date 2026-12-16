@@ -1,11 +1,17 @@
 from fastapi import FastAPI
 
 from app.config import API_PREFIX, APP_DESCRIPTION, APP_TITLE, APP_VERSION
+from app.core.errors import install_error_handlers
+from app.core.logging import log_request
 from app.repositories.memory import MemoryStore
+from app.routers.authors import router as authors_router
 from app.routers.books import router as books_router
 
 app = FastAPI(title=APP_TITLE, version=APP_VERSION, description=APP_DESCRIPTION)
 app.state.store = MemoryStore()
+app.middleware("http")(log_request)
+install_error_handlers(app)
+app.include_router(authors_router, prefix=API_PREFIX)
 app.include_router(books_router, prefix=API_PREFIX)
 
 

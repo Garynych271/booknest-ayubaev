@@ -21,6 +21,10 @@ class DuplicateISBN(Exception):
     pass
 
 
+class AuthorHasBooks(Exception):
+    pass
+
+
 class MemoryStore:
     def __init__(self) -> None:
         self._lock = RLock()
@@ -43,6 +47,23 @@ class MemoryStore:
             self._authors[author.id] = author
             self._next_author_id += 1
             return author
+
+    def replace_author(self, author_id: int, data: AuthorCreate) -> AuthorRead | None:
+        with self._lock:
+            if author_id not in self._authors:
+                return None
+            author = AuthorRead(id=author_id, **data.model_dump())
+            self._authors[author_id] = author
+            return author
+
+    def delete_author(self, author_id: int) -> bool:
+        with self._lock:
+            if author_id not in self._authors:
+                return False
+            if any(book.author_id == author_id for book in self._books.values()):
+                raise AuthorHasBooks
+            del self._authors[author_id]
+            return True
 
     def list_books(self) -> list[BookRecord]:
         with self._lock:
