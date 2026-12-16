@@ -1,0 +1,18 @@
+﻿Isolated database: booknest_lab9_test
+Before:
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+003_user_auth (head)
+Downgrade -1:
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade 003_user_auth -> 002_book_summary_indexes, Add credentials and role to users without inventing passwords for seed rows.
+Upgrade head:
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 002_book_summary_indexes -> 003_user_auth, Add credentials and role to users without inventing passwords for seed rows.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+003_user_auth (head)
+password_hash
+role

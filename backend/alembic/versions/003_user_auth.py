@@ -1,6 +1,7 @@
 """Add credentials and role to users without inventing passwords for seed rows."""
 
 import sqlalchemy as sa
+
 from alembic import op
 
 revision = "003_user_auth"
