@@ -1,0 +1,6 @@
+psql:db/constraint-tests.sql:6: ОШИБКА:  INSERT или UPDATE в таблице "books" нарушает ограничение внешнего ключа "books_author_fk"
+DETAIL:  Ключ (author_id)=(9999) отсутствует в таблице "authors".
+psql:db/constraint-tests.sql:11: ОШИБКА:  повторяющееся значение ключа нарушает ограничение уникальности "books_isbn_uniq"
+DETAIL:  Ключ "(isbn)=(9780000000001)" уже существует.
+psql:db/constraint-tests.sql:15: ОШИБКА:  новая строка в отношении "loans" нарушает ограничение-проверку "loans_dates_ck"
+DETAIL:  Ошибочная строка содержит (23, 1, 1, 2026-12-16 19:18:38.017462+05, 2026-12-15 19:18:38.017462+05, null).

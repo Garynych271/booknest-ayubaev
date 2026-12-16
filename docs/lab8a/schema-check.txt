@@ -1,0 +1,44 @@
+﻿PostgreSQL version and database
+ current_database | server_version 
+------------------+----------------
+ booknest_lab8a   | 17.2
+(1 row)
+
+Required table and constraint counts
+ tables 
+--------
+      7
+(1 row)
+
+ contype | count 
+---------+-------
+ c       |    14
+ f       |     7
+ p       |     7
+ u       |     4
+(4 rows)
+
+Seed counts and loan states
+ authors | books | genres | book_genres | users | profiles | loans | returned | overdue 
+---------+-------+--------+-------------+-------+----------+-------+----------+---------
+       5 |    30 |      5 |          40 |    10 |       10 |    20 |        8 |       6
+(1 row)
+
+Every book has a valid primary genre association
+ books_without_primary_link 
+----------------------------
+                          0
+(1 row)
+
+FK ON DELETE policies
+        conname         | on_delete | deferrable 
+------------------------+-----------+------------
+ book_genres_book_fk    | CASCADE   | f
+ book_genres_genre_fk   | RESTRICT  | f
+ books_author_fk        | RESTRICT  | f
+ books_primary_genre_fk | NO ACTION | t
+ loans_book_fk          | RESTRICT  | f
+ loans_user_fk          | RESTRICT  | f
+ profiles_user_fk       | CASCADE   | f
+(7 rows)
+

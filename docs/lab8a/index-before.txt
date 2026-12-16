@@ -1,0 +1,38 @@
+﻿Catalog title-prefix lookup
+                                                 QUERY PLAN                                                  
+-------------------------------------------------------------------------------------------------------------
+ Limit  (cost=1.46..1.46 rows=1 width=27) (actual time=0.080..0.081 rows=5 loops=1)
+   Buffers: shared hit=7
+   ->  Sort  (cost=1.46..1.46 rows=1 width=27) (actual time=0.079..0.079 rows=5 loops=1)
+         Sort Key: title, id
+         Sort Method: quicksort  Memory: 25kB
+         Buffers: shared hit=7
+         ->  Seq Scan on books  (cost=0.00..1.45 rows=1 width=27) (actual time=0.037..0.039 rows=10 loops=1)
+               Filter: (lower(title) ~~ 'booknest study book 2%'::text)
+               Rows Removed by Filter: 20
+               Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=97
+ Planning Time: 2.893 ms
+ Execution Time: 0.160 ms
+(14 rows)
+
+Open overdue loans ordered by due date
+                                                 QUERY PLAN                                                  
+-------------------------------------------------------------------------------------------------------------
+ Limit  (cost=29.06..29.07 rows=2 width=16) (actual time=0.032..0.033 rows=5 loops=1)
+   Buffers: shared hit=4
+   ->  Sort  (cost=29.06..29.07 rows=2 width=16) (actual time=0.032..0.032 rows=5 loops=1)
+         Sort Key: due_at
+         Sort Method: quicksort  Memory: 25kB
+         Buffers: shared hit=4
+         ->  Seq Scan on loans  (cost=0.00..29.05 rows=2 width=16) (actual time=0.016..0.018 rows=6 loops=1)
+               Filter: ((returned_at IS NULL) AND (due_at < now()))
+               Rows Removed by Filter: 14
+               Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=39
+ Planning Time: 1.675 ms
+ Execution Time: 0.044 ms
+(14 rows)
+
