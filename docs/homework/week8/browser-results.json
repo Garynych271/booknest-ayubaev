@@ -1,0 +1,31 @@
+{
+  "measuredAt": "2026-12-15T22:22:35.343Z",
+  "browser": "159.0.4402.55",
+  "scenarios": [
+    {
+      "name": "URL-filtered My Books opens in a new tab",
+      "passed": true,
+      "fixture": true,
+      "overflow": 0
+    },
+    {
+      "name": "dark 1440 My Books",
+      "passed": true,
+      "fixture": true,
+      "overflow": 0
+    },
+    {
+      "name": "one BookForm create/edit with prefill and stable ID",
+      "passed": true,
+      "created": "/books/BN-63CBC4D0-A674-4779-9FF8-6377BC63EAA7",
+      "mock": true
+    },
+    {
+      "name": "404 with meaningful catalog navigation",
+      "passed": true
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "fixture": "Two wishlist records seeded in localStorage; no claim of live API for these screenshots."
+}

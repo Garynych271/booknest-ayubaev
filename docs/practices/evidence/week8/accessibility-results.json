@@ -1,0 +1,17 @@
+{
+  "measuredAt": "2026-12-15T22:26:31.809Z",
+  "browser": "159.0.4402.55",
+  "passed": true,
+  "focusOrder": [
+    "loan-reader",
+    "loan-email",
+    "loan-book"
+  ],
+  "error": "Проверьте формат e-mail.",
+  "aria": {
+    "invalid": "true",
+    "describedBy": "loan-email-error"
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

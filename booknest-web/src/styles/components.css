@@ -68,6 +68,12 @@ button[aria-pressed="true"] { background: var(--color-tint); color: var(--color-
 .field-error, .form-error { color: var(--color-invalid); font-size: var(--font-small); }
 .form-note { max-inline-size: var(--measure); color: var(--color-muted); }
 .form-cancel { background: var(--color-surface); color: var(--color-accent); }
+.navigation-guard { inline-size: min(90vw, 32rem); padding: var(--space-5); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); color: var(--color-text); }
+.navigation-guard::backdrop { background: rgb(0 0 0 / 65%); }
+.navigation-guard .form-actions { margin-block-start: var(--space-5); }
+.wishlist-filter { max-inline-size: 26rem; margin-block-end: var(--space-5); }
+.wishlist-filter label { display: block; margin-block-end: var(--space-2); }
+.wishlist-filter input { inline-size: 100%; }
 button:hover, .book-card__button:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
 button[type="reset"] { color: var(--color-accent); background: var(--color-surface); }
 input:invalid:user-invalid, select:invalid:user-invalid, textarea:invalid:user-invalid { border-color: var(--color-invalid); }

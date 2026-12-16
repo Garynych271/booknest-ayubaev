@@ -1,0 +1,29 @@
+{
+  "measuredAt": "2026-12-15T22:17:23.420Z",
+  "browser": "159.0.4402.55",
+  "checks": [
+    {
+      "theme": "light",
+      "width": 375,
+      "passed": true,
+      "measured": {
+        "width": 375,
+        "scrollWidth": 375,
+        "theme": "light"
+      },
+      "stayAndLeave": true
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "passed": true,
+      "measured": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "theme": "dark"
+      },
+      "stayAndLeave": true
+    }
+  ],
+  "pageErrors": []
+}

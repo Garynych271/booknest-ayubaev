@@ -13,7 +13,7 @@ export function Header({ wishlistCount }: HeaderProps) {
       <li><NavLink to="/books" end>Каталог</NavLink></li>
       <li><NavLink to="/books/new">Новая запись</NavLink></li>
       <li><NavLink to="/loan">Форма выдачи</NavLink></li>
-      <li><NavLink to="/wishlist">Мой список (<span data-wishlist-count>{wishlistCount}</span>)</NavLink></li>
+      <li><NavLink to="/wishlist">Мои книги (<span data-wishlist-count>{wishlistCount}</span>)</NavLink></li>
       <li><NavLink to="/login">{user ? 'Профиль' : 'Войти'}</NavLink></li>
     </ul></nav>
     <div className="site-header__preferences">
