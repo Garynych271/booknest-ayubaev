@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100" role="img" aria-labelledby="title desc">
+  <title id="title">BookNest ER diagram</title>
+  <desc id="desc">Seven tables in third normal form: authors, books, genres, book_genres, users, profiles and loans.</desc>
+  <style>
+    .bg { fill: #f8fafc; }
+    .box { fill: #fff; stroke: #334155; stroke-width: 2; rx: 7; }
+    .head { fill: #17324d; }
+    .headText { fill: #fff; font: 700 22px Arial, sans-serif; }
+    .field { fill: #17212b; font: 18px Consolas, monospace; }
+    .note { fill: #475569; font: 16px Arial, sans-serif; }
+    .link { fill: none; stroke: #0f766e; stroke-width: 3; }
+    .primary { fill: none; stroke: #b45309; stroke-width: 3; stroke-dasharray: 9 7; }
+    .card { fill: #0f766e; font: 700 18px Arial, sans-serif; }
+    .pCard { fill: #b45309; font: 700 18px Arial, sans-serif; }
+  </style>
+  <rect class="bg" width="1600" height="1100"/>
+  <text x="60" y="48" fill="#17324d" font-family="Arial, sans-serif" font-size="32" font-weight="700">BookNest · ER model (3NF)</text>
+
+  <path class="link" d="M380 200 H470"/>
+  <text class="card" x="389" y="190">1</text><text class="card" x="447" y="190">N</text>
+  <path class="link" d="M860 318 H985 V500 H1120"/>
+  <text class="card" x="870" y="305">1</text><text class="card" x="1095" y="490">N</text>
+  <path class="link" d="M1370 280 V400"/>
+  <text class="card" x="1383" y="310">1</text><text class="card" x="1383" y="390">N</text>
+  <path class="primary" d="M860 400 H1018 V580 H1120"/>
+  <text class="pCard" x="868" y="564">primary choice</text>
+  <path class="link" d="M380 790 H480"/>
+  <text class="card" x="389" y="779">1</text><text class="card" x="454" y="779">1</text>
+  <path class="link" d="M800 450 V680 H1100 V770"/>
+  <text class="card" x="813" y="480">1</text><text class="card" x="1112" y="752">N</text>
+  <path class="link" d="M220 910 V1036 H1240 V1010"/>
+  <text class="card" x="230" y="940">1</text><text class="card" x="1252" y="1000">N</text>
+
+  <g transform="translate(60 90)">
+    <rect class="box" width="320" height="230"/><path class="head" d="M7 0 H313 Q320 0 320 7 V49 H0 V7 Q0 0 7 0"/>
+    <text class="headText" x="18" y="33">authors</text>
+    <text class="field" x="18" y="82">id             PK</text>
+    <text class="field" x="18" y="117">name           NOT NULL</text>
+    <text class="field" x="18" y="152">bio            NULL</text>
+    <text class="note" x="18" y="199">One author writes many books</text>
+  </g>
+  <g transform="translate(470 80)">
+    <rect class="box" width="390" height="370"/><path class="head" d="M7 0 H383 Q390 0 390 7 V49 H0 V7 Q0 0 7 0"/>
+    <text class="headText" x="18" y="33">books</text>
+    <text class="field" x="18" y="80">id                 PK</text>
+    <text class="field" x="18" y="115">author_id          FK</text>
+    <text class="field" x="18" y="150">primary_genre_id   FK*</text>
+    <text class="field" x="18" y="185">title, year, isbn</text>
+    <text class="field" x="18" y="220">total_copies</text>
+    <text class="field" x="18" y="255">available_copies</text>
+    <text class="note" x="18" y="304">* (id, primary_genre_id) refers</text>
+    <text class="note" x="18" y="330">to one own book_genres row</text>
+  </g>
+  <g transform="translate(1210 90)">
+    <rect class="box" width="320" height="190"/><path class="head" d="M7 0 H313 Q320 0 320 7 V49 H0 V7 Q0 0 7 0"/>
+    <text class="headText" x="18" y="33">genres</text>
+    <text class="field" x="18" y="82">id             PK</text>
+    <text class="field" x="18" y="117">code           UNIQUE</text>
+    <text class="field" x="18" y="152">name           UNIQUE</text>
+  </g>
+  <g transform="translate(1120 400)">
+    <rect class="box" width="420" height="245"/><path class="head" d="M7 0 H413 Q420 0 420 7 V49 H0 V7 Q0 0 7 0"/>
+    <text class="headText" x="18" y="33">book_genres</text>
+    <text class="field" x="18" y="84">book_id       PK, FK</text>
+    <text class="field" x="18" y="121">genre_id      PK, FK</text>
+    <text class="note" x="18" y="168">Composite key; M:N bridge</text>
+    <text class="note" x="18" y="197">No comma-separated genres</text>
+  </g>
+  <g transform="translate(60 700)">
+    <rect class="box" width="320" height="210"/><path class="head" d="M7 0 H313 Q320 0 320 7 V49 H0 V7 Q0 0 7 0"/>
+    <text class="headText" x="18" y="33">users</text>
+    <text class="field" x="18" y="83">id             PK</text>
+    <text class="field" x="18" y="119">email          UNIQUE</text>
+    <text class="field" x="18" y="155">is_active      BOOLEAN</text>
+  </g>
+  <g transform="translate(480 700)">
+    <rect class="box" width="320" height="195"/><path class="head" d="M7 0 H313 Q320 0 320 7 V49 H0 V7 Q0 0 7 0"/>
+    <text class="headText" x="18" y="33">profiles</text>
+    <text class="field" x="18" y="83">user_id        PK, FK</text>
+    <text class="field" x="18" y="119">display_name   NOT NULL</text>
+    <text class="field" x="18" y="155">phone          NULL</text>
+  </g>
+  <g transform="translate(945 770)">
+    <rect class="box" width="590" height="240"/><path class="head" d="M7 0 H583 Q590 0 590 7 V49 H0 V7 Q0 0 7 0"/>
+    <text class="headText" x="18" y="33">loans</text>
+    <text class="field" x="18" y="83">id             PK</text>
+    <text class="field" x="18" y="120">book_id        FK       user_id   FK</text>
+    <text class="field" x="18" y="157">issued_at      due_at   returned_at</text>
+    <text class="note" x="18" y="204">Overdue is derived, not stored</text>
+  </g>
+  <text class="note" x="60" y="1073">Green: entity relation with 1/N cardinality. Dashed amber: selected primary genre association (deferred composite FK).</text>
+</svg>
