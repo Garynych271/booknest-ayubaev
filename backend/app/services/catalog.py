@@ -63,7 +63,7 @@ class AuthorService:
             )
         except ValidationError as error:
             raise RequestValidationError(error.errors()) from error
-        item.name, item.bio = merged.name, merged.bio
+        self.authors.update(item, merged)
         self.db.commit()
         return author_read(item)
 
@@ -146,11 +146,8 @@ class BookService:
         if self.authors.get(merged.author_id) is None:
             raise problem(404, ("body", "author_id"), "Автор не найден")
         genre = self.books.genre(merged.genre)
-        for key, value in merged.model_dump(exclude={"genre"}).items():
-            setattr(item, key, value)
-        item.primary_genre_id = genre.id
         try:
-            self.books.add_genre(item.id, genre.id)
+            self.books.update(item, merged, genre.id)
             self.db.commit()
         except IntegrityError as error:
             self.db.rollback()

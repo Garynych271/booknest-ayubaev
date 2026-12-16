@@ -21,12 +21,17 @@ def order_columns(sort: str, columns: dict[str, object], tie_breaker: object) ->
     return result
 
 
+def like_pattern(value: str) -> str:
+    escaped = value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    return f"%{escaped}%"
+
+
 class AuthorRepository:
     def __init__(self, db: Session) -> None:
         self.db = db
 
     def list(self, q: str | None, sort: str, page: int, size: int) -> tuple[list[Author], int]:
-        conditions = [Author.name.ilike(f"%{q}%")] if q else []
+        conditions = [Author.name.ilike(like_pattern(q), escape="\\")] if q else []
         total = self.db.scalar(select(func.count(Author.id)).where(*conditions)) or 0
         stmt = (
             select(Author)
@@ -49,6 +54,11 @@ class AuthorRepository:
     def create(self, data: AuthorCreate) -> Author:
         author = Author(**data.model_dump())
         self.db.add(author)
+        self.db.flush()
+        return author
+
+    def update(self, author: Author, data: AuthorCreate) -> Author:
+        author.name, author.bio = data.name, data.bio
         self.db.flush()
         return author
 
@@ -76,7 +86,9 @@ class BookRepository:
     ) -> tuple[list[Book], int]:
         conditions = []
         if q:
-            conditions.append(or_(Book.title.ilike(f"%{q}%"), Author.name.ilike(f"%{q}%")))
+            pattern = like_pattern(q)
+            conditions.append(or_(Book.title.ilike(pattern, escape="\\"),
+                                  Author.name.ilike(pattern, escape="\\")))
         if genre:
             conditions.append(Genre.code == genre)
         if available_only:
@@ -143,6 +155,14 @@ class BookRepository:
         self.db.add(book)
         self.db.flush()
         self.add_genre(book.id, genre_id)
+        return book
+
+    def update(self, book: Book, data: BookCreate, genre_id: int) -> Book:
+        for key, value in data.model_dump(exclude={"genre"}).items():
+            setattr(book, key, value)
+        book.primary_genre_id = genre_id
+        self.add_genre(book.id, genre_id)
+        self.db.flush()
         return book
 
     def delete(self, book: Book) -> None:

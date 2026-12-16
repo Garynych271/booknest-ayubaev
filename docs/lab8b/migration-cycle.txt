@@ -1,0 +1,71 @@
+STEP: alembic history
+001_lab8a_schema -> 002_book_summary_indexes (head), Add an optional book summary and the two Lab 8A indexes.
+<base> -> 001_lab8a_schema, Create the seven Lab 8A tables with the original constraint names and policies.
+STEP: alembic current
+alembic.exe : INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+строка:2 знак:297
++ ... embic $step"; & $alembic -c alembic.ini $step.Split(' ') 2>&1; if($LA ...
++                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO  [alembic....PostgresqlImpl.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+002_book_summary_indexes (head)
+STEP: alembic downgrade -1
+alembic.exe : INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+строка:2 знак:297
++ ... embic $step"; & $alembic -c alembic.ini $step.Split(' ') 2>&1; if($LA ...
++                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO  [alembic....PostgresqlImpl.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade 002_book_summary_indexes -> 001_lab8a_schema, Add an optional book 
+summary and the two Lab 8A indexes.
+STEP: alembic current
+alembic.exe : INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+строка:2 знак:297
++ ... embic $step"; & $alembic -c alembic.ini $step.Split(' ') 2>&1; if($LA ...
++                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO  [alembic....PostgresqlImpl.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+001_lab8a_schema
+STEP: alembic upgrade head
+alembic.exe : INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+строка:2 знак:297
++ ... embic $step"; & $alembic -c alembic.ini $step.Split(' ') 2>&1; if($LA ...
++                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO  [alembic....PostgresqlImpl.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 001_lab8a_schema -> 002_book_summary_indexes, Add an optional book su
+mmary and the two Lab 8A indexes.
+STEP: alembic check
+alembic.exe : INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+строка:2 знак:297
++ ... embic $step"; & $alembic -c alembic.ini $step.Split(' ') 2>&1; if($LA ...
++                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO  [alembic....PostgresqlImpl.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.schemas
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.tables
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.types
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.constraints
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.defaults
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.comments
+No new upgrade operations detected.
+STEP: alembic current
+alembic.exe : INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+строка:2 знак:297
++ ... embic $step"; & $alembic -c alembic.ini $step.Split(' ') 2>&1; if($LA ...
++                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO  [alembic....PostgresqlImpl.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+002_book_summary_indexes (head)

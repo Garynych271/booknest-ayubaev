@@ -87,6 +87,7 @@ def test_author_search_sort_and_pagination(client: TestClient) -> None:
     assert client.get(f"{BASE}/authors", params={"page": 0}).status_code == 422
     assert client.get(f"{BASE}/authors", params={"size": 101}).status_code == 422
     assert client.get(f"{BASE}/authors", params={"sort": "invalid"}).status_code == 422
+    assert client.get(f"{BASE}/authors", params={"q": "%"}).json()["total"] == 0
 
 
 def test_author_validation(client: TestClient) -> None:
@@ -126,6 +127,7 @@ def test_book_search_filters_sort_and_pagination(client: TestClient) -> None:
     assert page["total"] == 3 and page["items"][0]["title"] == "Alpha"
     assert client.get(f"{BASE}/books", params={"sort": "bogus"}).status_code == 422
     assert client.get(f"{BASE}/books", params={"genre": "bogus"}).status_code == 422
+    assert client.get(f"{BASE}/books", params={"q": "%"}).json()["total"] == 0
 
 
 def test_duplicate_isbn_and_missing_author(client: TestClient) -> None:
