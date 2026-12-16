@@ -69,6 +69,7 @@ class Book(Base):
             deferrable=True,
             initially="DEFERRED",
             ondelete="NO ACTION",
+            use_alter=True,
         ),
         UniqueConstraint("isbn", name="books_isbn_uniq"),
         CheckConstraint("length(btrim(title)) BETWEEN 1 AND 200", name="books_title_nonblank_ck"),
