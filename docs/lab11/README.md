@@ -2,7 +2,7 @@
 
 Ветка `lab-11/docker` основана на `lab-10/integration`. Реализация: [Dockerfile API](../../backend/Dockerfile), [Dockerfile клиента](../../booknest-web/Dockerfile), [Nginx](../../booknest-web/nginx.conf), [Compose](../../docker-compose.yml), [CI](../../.github/workflows/checks.yml). Два `.dockerignore` исключают секреты, зависимости и тестовые каталоги из контекстов сборки.
 
-| Требование силлабуса | Статус на 16.12.2026 |
+| Требование силлабуса | Статус на 17.12.2026 |
 | --- | --- |
 | Node → Nginx multi-stage, backend Python 3.12 от непривилегированного пользователя, порядок слоёв | Реально собрано; web 48,7 MB; API работает как uid 10001 |
 | `db`, `api`, `web`, PostgreSQL 17, именованный том, restart policy | Реально запущены; запись сохранена после `down`/`up` |
@@ -23,6 +23,4 @@
 ![Возвращённая книга](screenshots/08-loan-returned.png)
 ![Прямая ссылка после обновления](screenshots/09-spa-direct-refresh.png)
 
-Остальные изображения: `02-member-registered.png`, `03-book-create-form.png`, `05-book-edited.png`, `06-loan-form.png` в том же каталоге. Токены и пароли на изображениях отсутствуют. **Открыто:** зелёный pytest на текущей ветке, запуск пяти дефектов практики 14 с фактическими симптомами и замерами, реальный статус GitHub Actions после PR. ЛР11 функционально подтверждена локально, но полный комплект сдачи ещё не закрыт.
-
-Для завершения после повторного восстановления Docker Desktop: запустить backend pytest с тестовым CORS-origin из host env, проверить пять изолированных дефектов и время сборки согласно [практике 14](../practices/practice-14.md). После разрешения публикации PR дождаться реального зелёного CI; до этого не утверждать, что CI прошёл.
+Остальные изображения: `02-member-registered.png`, `03-book-create-form.png`, `05-book-edited.png`, `06-loan-form.png` в том же каталоге. Токены и пароли на изображениях отсутствуют. Backend Ruff прошёл, pytest: **41 passed, 3 warnings**; frontend TypeScript, ESLint, Vitest **38/38** и Vite build прошли. Пять дефектов практики 14 воспроизведены в отдельных учебных проектах, см. [отчёт](../docker-debug.md). Локальная часть ЛР11 подтверждена; статус GitHub Actions появится только после публикации PR. Предупреждение `npm ci` о 13 уязвимостях зависимостей остаётся известным ограничением.

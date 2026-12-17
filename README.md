@@ -28,7 +28,7 @@ docker compose up -d --build
 
 `docker compose down` останавливает стек, **не удаляя** именованный том БД; `docker compose up -d` запускает его снова с теми же данными. Не используйте `down -v` для обычной остановки. Диагностика: `docker compose ps`, `docker compose logs api`, `docker compose logs db`, `docker compose exec api id`, `docker compose exec db sh`, затем внутри БД `psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c '\dt'`; размеры и диск: `docker images`, `docker system df`. Запуск с уникальным `-p booknest-lab11-audit` пригоден для отдельной учебной проверки и не затрагивает другие Compose-проекты.
 
-**Статус проверки:** на 16.12.2026 Docker Engine на этой машине недоступен (`com.docker.service` остановлен); команды сборки/старта, размер образа, миграции и сохранность данных пока не подтверждены. Подробности: [ЛР11](docs/lab11/README.md) и [практика 14](docs/practices/practice-14.md).
+**Проверено 17.12.2026:** в отдельном учебном Compose-проекте собраны и запущены все три сервиса; web-образ 48,7 MB, миграции применились автоматически, книга и выдача сохранились после `down/up`. Через Nginx прошёл браузерный сценарий регистрации, управления книгой, выдачи и возврата; backend pytest 41/41, frontend Vitest 38/38. Подробности и ограничения: [ЛР11](docs/lab11/README.md) и [практика 14](docs/practices/practice-14.md). GitHub Actions ещё не запускался, так как PR не опубликован.
 
 ### Локальный запуск
 
