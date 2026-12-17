@@ -23,6 +23,7 @@ jobs:
     env:
       DATABASE_URL: postgresql+psycopg://postgres@127.0.0.1:5432/booknest_ci_test
       TEST_DATABASE_URL: postgresql+psycopg://postgres@127.0.0.1:5432/booknest_ci_test
+      CORS_ORIGINS: '["http://localhost:5173"]'
       PYTEST_DISABLE_PLUGIN_AUTOLOAD: "1"
     steps:
       - uses: actions/checkout@v4
