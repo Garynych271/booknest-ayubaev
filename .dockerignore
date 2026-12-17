@@ -1,0 +1,16 @@
+*
+!booknest-web/
+!booknest-web/**
+!data/
+!data/books.js
+!data/books.d.ts
+
+booknest-web/node_modules/
+booknest-web/dist/
+booknest-web/coverage/
+booknest-web/tests/
+booknest-web/docs/
+booknest-web/.env
+booknest-web/.env.*
+booknest-web/*.log
+booknest-web/.audit-tools/

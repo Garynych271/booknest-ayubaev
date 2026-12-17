@@ -1,0 +1,17 @@
+# Практика 14: диагностика Docker Compose
+
+Оригинальные пять конфигураций `demo/14-docker` преподавателя в репозитории отсутствуют. Файлы в [lab11/cases](lab11/cases/) — **самостоятельно подготовленные изолированные учебные варианты**, не материалы преподавателя. Ни один не включён в рабочий `docker-compose.yml`.
+
+17.12.2026 Docker Engine 27.4.0 и Compose 2.31.0 доступны. Пять YAML-вариантов прошли `docker compose config --quiet` и были проверены в отдельных проектах `booknest-lab11-case1` ... `case4`; вариант 5 сравнивался через `docker build` на временной копии backend-контекста. Чужой проект `baltr` не затрагивался. Все приведённые ниже симптомы наблюдались, а не предполагались.
+
+| Вариант | Наблюдение | Причина | Исправление в рабочей конфигурации |
+| --- | --- | --- | --- |
+| `01-localhost.yml` | Лог API: `connection to server at "127.0.0.1", port 5432 failed: Connection refused` | Внутри API `localhost` указывает на сам контейнер | В `docker-compose.yml` используется имя `db` |
+| `02-start-race.yml` | Через 7 с API `Restarting (1)`, БД ещё `health: starting`; в логе `psycopg.OperationalError: ... Connection refused` | `service_started` не ожидает `pg_isready`; учебная БД задержана на 15 с | Healthcheck БД и `condition: service_healthy` |
+| `03-no-volume.yml` | До `down`: `count=1` в `audit_marker`; после `down/up`: `ERROR: relation "audit_marker" does not exist` | Том БД сброшен в учебном overlay | `postgres_data:/var/lib/postgresql/data`; в рабочем проекте запись сохранена после `down/up` |
+| `04-no-spa-fallback.yml` | `curl /books/42`: учебный web HTTP **404**, рабочий web HTTP **200** | Нет возврата `index.html` на клиентском маршруте | `try_files $uri $uri/ /index.html` |
+| `05-bad-cache.yml` | После добавления одного и того же учебного файла повторная сборка: рабочая **3,81 с**, дефектная **221,56 с**; у рабочей `RUN pip install` — `CACHED`, у дефектной — `DONE 211.4s` | `COPY . .` предшествует `pip install` и инвалидирует слой зависимостей | `COPY requirements.txt` и `pip install` до копирования исходников |
+
+Каждый вариант запускался **только** с отдельным именем проекта. Например: `docker compose -p booknest-lab11-case1 -f docker-compose.yml -f docs/lab11/cases/01-localhost.yml up -d --build db api`. После снятия симптомов проекты case1–case4 остановлены через `down` без `-v`; их именованные тома не удалялись. Рабочий стек запускается без учебного overlay. Для cache-замера создана временная копия backend в игнорируемом `.audit-tools/`; исходники приложения не изменялись. Начальная сборка обоих образов прогрела кеш, затем один учебный файл добавлен в копию. Это локальный замер с зависимостью от кеша и сети, не универсальный benchmark.
+
+Диагностика: `compose ps` показал `db/api healthy` и один опубликованный web-порт; `logs api` дал ошибки подключения в кейсах 1–2, `logs db` показал события PostgreSQL; `exec api id` вернул `uid=10001(appuser)`; `exec db psql` показал таблицы и потерю `audit_marker` в кейсе 3. `docker images 'booknest-lab11-*'` подтвердил образы web 48,7 MB и API 203 MB; `docker system df` выполнен только для чтения, его общий размер включает чужие ресурсы. Рабочий именованный том сохранил книгу и выдачу после `down/up`, см. [live-checks.md](lab11/live-checks.md). Скриншоты пользовательских сценариев в [lab11/screenshots](lab11/screenshots/); отдельные PNG терминальных кейсов не снимались, доказательства кейсов — фактические выводы команд выше. Профиль `test` остаётся необязательным challenge и не реализован.
