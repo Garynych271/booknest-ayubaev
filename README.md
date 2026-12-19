@@ -2,6 +2,8 @@
 
 Накопительный учебный проект курса «Современные веб-технологии». Актуальное приложение: React + Vite + TypeScript, FastAPI, PostgreSQL 17, SQLAlchemy/Alembic и JWT. Каталог, управление книгами, выдача и возврат работают через собственный API; прежние Open Library и mock-модули сохранены только как исторические исходники. [Схема БД](db/README.md), [проверки ЛР10](docs/lab10/README.md), [практика 13](docs/practices/practice-13.md).
 
+Публичная учебная среда: **<https://booknest-ayubaev.francecentral.cloudapp.azure.com/>**. Учётные записи для проверки: `booknest-member-demo@example.com` и `booknest-librarian-demo@example.com`; пароли не опубликованы, их следует получить у владельца VM по защищённому каналу. [Runbook](docs/deployment.md) и [фактические проверки ЛР12](docs/lab12/README.md).
+
 ## Запуск
 
 ### Запуск в Docker
@@ -102,5 +104,5 @@ npm run build
 
 - В текущем API нет хранения wishlist на сервере; список желаемого остаётся предпочтением браузера.
 - Исторические модули Open Library и локальных форм сохранены для проверок предыдущих лабораторных, но актуальные маршруты их не вызывают.
-- Преподавательский `vuln-lab` не предоставлен; два пункта [security review](docs/security-review.md) (HTTPS развёртывания и rate limiting входа) пока открыты.
+- Преподавательский `vuln-lab` не предоставлен; в [security review](docs/security-review.md) остаётся открытым rate limiting входа. HTTPS развёртывания проверен в ЛР12.
 - ЛР1–5 опубликованы отдельными PR. Ветка `lab-6b/router-forms` основана на `lab-6a/hooks` (`63053b8`); push и создание PR для ЛР6B не выполнялись.
